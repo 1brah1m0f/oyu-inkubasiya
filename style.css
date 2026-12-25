@@ -126,3 +126,4 @@ dialog .hd button{width:44px;height:44px;border-radius:50%;border:1px solid #c3c
 @media(max-width:1080px) and (min-width:901px){nav{gap:15px}nav a:not(.b){font-size:15px}}
 @media(max-width:900px){.st2{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.st2 .so b{font-size:20px}.st2 b{font-size:17px}}
 @media(max-width:520px){.st2 .so:first-child{grid-column:1/-1}.st2 .so:first-child .pic{aspect-ratio:1}.st2 .tm{grid-column:1/-1}}
+.fold .fx{margin-bottom:24px}
