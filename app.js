@@ -1,20 +1,8 @@
 {
 const $=i=>document.getElementById(i);
 $('pt').innerHTML=['Holberton School Azerbaijan','Xsolla','Coders Azerbaijan','GDG Baku','Binance Academy','IGDA Azerbaijan','İRİA','Digital Azerbaijan','NAIC','AKTA','Azerbaijan Startup Community','MegaSec','RCT','BakuSec','OYU IT Klubu','Luhive'].map(x=>`<li>${x}</li>`).join('');
-const P=[['İnkubasiya','İdeyanı qısaca yaz'],['Bootcamp','Bootcampda nə üzərində işləmək istəyirsən?'],['Hakaton komandası','Nə bacarırsan və hansı hakatona baxırsan?'],['Təlim və workshop','Hansı mövzunu öyrənmək istəyirsən?'],['AWS Student Builder Group','Niyə qoşulmaq istəyirsən?'],['Yeni icma','Hansı icmanı qurmaq istəyirsən?'],['Mentor olmaq','Hansı sahədə kömək edə bilərsən?'],['Tərəfdaşlıq','Necə əməkdaşlıq təklif edirsən?'],['Oyun studiyası','Oyunun haqqında qısaca yaz']];
-$('ne').innerHTML=P.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
-const sync=()=>{$('ml').textContent=P[$('ne').value][1]},form=on=>{$('f').hidden=!on;$('done').hidden=on},v=i=>$(i).value.trim();
-$('ne').addEventListener('change',sync);sync();
-document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{form(true);$('ne').value=a.dataset.p;sync()}));
 const menu=on=>{$('hd').classList.toggle('on',on);$('mb').setAttribute('aria-expanded',on);$('mb').textContent=on?'Bağla':'Menyu'};
 $('mb').addEventListener('click',()=>menu(!$('hd').classList.contains('on')));$('nv').addEventListener('click',e=>e.target.closest('a')&&menu(false));
-$('f').addEventListener('submit',e=>{e.preventDefault();
-  const m=[['ad','ad və soyad'],['elaqe','telefon və ya email'],['metn','son sualın cavabı']].filter(([i])=>!v(i));
-  if(m.length){$('err').textContent='Bunlar boş qalıb: '+m.map(x=>x[1]).join(', ')+'.';$(m[0][0]).focus();return}
-  $('err').textContent='';const p=P[$('ne').value];
-  $('out').value=[`Müraciət: ${p[0]}`,`Ad, soyad: ${v('ad')}`,`Əlaqə: ${v('elaqe')}`,...(v('oxu')?[`Fakültə / iş yeri: ${v('oxu')}`]:[]),'',p[1],v('metn')].join('\n');form(false);$('dh').focus()});
-$('back').addEventListener('click',()=>form(true));
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('cs').textContent='Kopyalandı. İndi Instagram-da yapışdırıb göndər.'}catch{$('out').focus();$('out').select();$('cs').textContent='Mətn seçildi, əl ilə kopyala.'}});
 
 /* ---------- bloq, foto lent, yol xətti ---------- */
 const POSTS=window.POSTS,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -42,7 +30,7 @@ const step=n=>{const k=list.indexOf(cur)+n;if(k>=0&&k<list.length){fill(list[k])
 $('dx').addEventListener('click',shut);$('dp').addEventListener('click',()=>step(-1));$('dn').addEventListener('click',()=>step(1));
 dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});dlg.addEventListener('click',e=>e.target===dlg&&shut());
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b&&!moved){list=POSTS.map((_,i)=>i);if(b.closest('#posts'))list=hits;open(by(b.dataset.post),b)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b){list=POSTS.map((_,i)=>i);if(b.closest('#posts'))list=hits;open(by(b.dataset.post),b)}});
 
 /* bloq siyahısı */
 const G=[['','Hamısı'],['h','Hakatonlar'],['t','Təlimlər'],['u','Tələbə uğurları'],['x','Xəbərlər']];let g='',shown=12,hits=[];const page=12;
@@ -57,22 +45,11 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 let tq;$('q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(()=>{shown=page;draw()},180)});
 $('more').addEventListener('click',()=>{shown+=page;draw(true)});draw();
 
-/* foto lent: özü axır, barmaqla və ya siçanla çəkilir */
-
-const R=[['stage:Df6mip5EQ9N:900:599','DhPZRqJIv9n','merkez:DeHB1HCCAOh:625:415','DbtYGIIgBAf','gamedev:DYwISVYiNHv:628:413','De9UG5CoRJo','DhSrCnHIoXw','DW81iCUiFu7','DUkpcmSCIS_','qrup:DfK1q0ugIqI:628:470','DaXfNeRCNDl','cheque:Df_3mCBob1V:1059:705','workshop-ai:DezevhOCATN:628:485','DXvp1saCOAr','DdEsJI3IU9Y','workshop:DgsFlJECEsy:820:543','DQpi6BBiJ7C','Ddy8Rk8IxpG']];
-const reel=$('reel'),rows=[...reel.querySelectorAll('.row')];
-const pic=x=>{const [a,c,w,h]=x.split(':');const p=POSTS[by(c||a)];return`<button type="button" data-post="${p.c}" aria-label="${esc(p.t)}"><img src="${c?`img/${a}.webp`:src(p)}" width="${w||p.w}" height="${h||p.h}" alt="" draggable="false"></button>`};
-rows.forEach((r,i)=>{const t=R[i].map(pic).join('');r.innerHTML=t+t+t;[...r.children].slice(R[i].length).forEach(b=>{b.tabIndex=-1;b.setAttribute('aria-hidden','true')})});
-var moved=false;let run=!calm,over=false,pos=[0,0],vel=0,last=0,hold=null;const seen={v:true};
-const icon=()=>{$('pause').innerHTML=run?'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>':'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>';$('pause').setAttribute('aria-label',run?'Fotoların hərəkətini dayandır':'Fotoları hərəkət etdir')};icon();
-$('pause').addEventListener('click',e=>{e.stopPropagation();run=!run;icon()});
-const tick=t=>{const dt=Math.min(50,t-last);last=t;if(seen.v&&!document.hidden){const auto=run&&!over&&!hold?dt*.032:0;rows.forEach((r,i)=>{const w=r.scrollWidth/3+4;pos[i]+=(i?-1:1)*auto-(hold?0:vel);pos[i]=((pos[i]%w)+w)%w;r.style.transform=`translate3d(${-pos[i]}px,0,0)`});vel*=.94;if(Math.abs(vel)<.05)vel=0}requestAnimationFrame(tick)};requestAnimationFrame(tick);
-new IntersectionObserver(([e])=>seen.v=e.isIntersecting).observe(reel);
-reel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});reel.addEventListener('pointerleave',()=>over=false);
-reel.addEventListener('focusin',()=>over=true);reel.addEventListener('focusout',()=>over=false);
-reel.addEventListener('pointerdown',e=>{if(e.target.closest('.pause'))return;hold={x:e.clientX,s:e.clientX};moved=false;vel=0});
-addEventListener('pointermove',e=>{if(!hold)return;const d=e.clientX-hold.x;hold.x=e.clientX;if(Math.abs(e.clientX-hold.s)>6){moved=true;reel.classList.add('drag')}vel=d;pos=pos.map(p=>p-d)});
-const drop=()=>{if(!hold)return;hold=null;reel.classList.remove('drag');setTimeout(()=>moved=false,0)};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+/* giriş: bölmənin üstünə gələndə şəkil dəyişir */
+const hl=[...$('hi').querySelectorAll('a')],hp=[...$('hp').children];let hc=0,ht;
+const hs=i=>{if(i===hc)return;hp.forEach((m,j)=>{m.classList.toggle('was',j===hc);m.classList.remove('on')});hp[i].offsetWidth;hp[i].classList.add('on');hl.forEach((a,j)=>a.classList.toggle('on',j===i));hc=i};
+hl.forEach((a,i)=>['pointerenter','focus'].forEach(n=>a.addEventListener(n,()=>{clearInterval(ht);hs(i)})));
+if(!calm)ht=setInterval(()=>{if(!document.hidden&&scrollY<innerHeight)hs((hc+1)%hl.length)},4200);
 
 /* proqramlar */
 const pl=[...$('pr').children],pi=[...$('stage').children];
