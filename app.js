@@ -114,31 +114,9 @@ const move=()=>{at+=(goal-at)*.16;if(Math.abs(goal-at)<.5)at=goal;put();if(at!==
 const track=now=>{const y=innerHeight*.52-way.getBoundingClientRect().top;goal=y<=pts[0][1]?0:y>=pts.at(-1)[1]?len:lenAt(y);if(now===true||calm){at=goal;put()}else if(!busy&&at!==goal){busy=true;requestAnimationFrame(move)}};
 way.classList.add('on');lay();addEventListener('scroll',track,{passive:true});let wT;new ResizeObserver(()=>{clearTimeout(wT);wT=setTimeout(lay,80)}).observe(way);document.fonts?.ready.then(lay);
 
-/* giriş: loqolar düşür, tutub atmaq olur */
-const play=$('play');play.addEventListener('dragstart',e=>e.preventDefault());
-if(!calm&&window.Matter){const{Engine,Bodies,Body,Composite,Sleeping}=Matter,ts=[...play.children];let E,W,H,B=[],grab=null,vis=true,prev=0,acc=0,far=false;
-  const make=()=>{play.classList.remove('on');const sz=ts.map(t=>(t.style.transform='',[t.offsetWidth,t.offsetHeight]));play.classList.add('on');W=play.clientWidth;H=play.clientHeight;
-    E=Engine.create({gravity:{y:1.15},enableSleeping:true});const o={isStatic:true,friction:.2};Composite.add(E.world,[Bodies.rectangle(W/2,H+40,W+400,100,o),Bodies.rectangle(-38,H/2-1500,100,H+4000,o),Bodies.rectangle(W+38,H/2-1500,100,H+4000,o)]);
-    const ord=[3,1,7,2,0,8,5,4,6,10,9,11];B=ts.map((t,i)=>{const[w,h]=sz[i],k=ord.indexOf(i),x=Math.max(w/2+4,Math.min(W-w/2-4,W*(((k*.381966)+.16)%1))),p={inertia:Infinity,friction:.04,frictionAir:.012,restitution:.28,density:.001,sleepThreshold:25},y=-90-k*95;const b=i===0?Bodies.circle(x,y,w/2,p):Bodies.rectangle(x,y,w,h,{...p,chamfer:{radius:Math.min(20,h/4)}});b.w=w;b.h=h;Composite.add(E.world,b);return b})};
-  const draw=()=>B.forEach((b,i)=>{const v=`translate(${(b.position.x-b.w/2).toFixed(1)}px,${(b.position.y-b.h/2).toFixed(1)}px)`;if(b.v!==v)ts[i].style.transform=b.v=v});
-  const loop=t=>{if(!vis){prev=0;return}acc=Math.min(60,acc+(prev?t-prev:16));prev=t;while(acc>=16.6){if(grab){wake();const b=grab.b,c=v=>Math.max(-38,Math.min(38,v));Body.setVelocity(b,{x:c((grab.x-b.position.x)*.3),y:c((grab.y-b.position.y)*.3)})}Engine.update(E,16.6);acc-=16.6}draw();requestAnimationFrame(loop)};
-  const wake=()=>B.forEach(b=>Sleeping.set(b,false));
-  const loc=e=>{const r=play.getBoundingClientRect();return[e.clientX-r.left,Math.min(H-10,e.clientY-r.top)]};
-  play.addEventListener('pointerdown',e=>{far=false;const i=ts.indexOf(e.target.closest('.t'));if(i<0)return;const[x,y]=loc(e);grab={b:B[i],x,y,sx:e.clientX,sy:e.clientY,id:e.pointerId,t:ts[i]};ts[i].classList.add('hold')});
-  addEventListener('pointermove',e=>{if(!grab||e.pointerId!==grab.id)return;[grab.x,grab.y]=loc(e);if(Math.hypot(e.clientX-grab.sx,e.clientY-grab.sy)>7)far=true});
-  const off=()=>{if(grab){grab.t.classList.remove('hold');grab=null}};addEventListener('pointerup',off);addEventListener('pointercancel',off);
-  play.addEventListener('click',e=>{const t=e.target.closest('.t');if(t){if(far){e.preventDefault();e.stopPropagation()}return}const[x]=loc(e);wake();B.forEach(b=>Body.setVelocity(b,{x:(b.position.x-x)/W*10+(Math.random()-.5)*8,y:-9-Math.random()*9}))},true);
-  make();draw();requestAnimationFrame(loop);
-  new IntersectionObserver(([e])=>{const w=vis;vis=e.isIntersecting;if(vis&&!w)requestAnimationFrame(loop)}).observe(play);
-  let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ow){ow=innerWidth;make()}});
-  document.fonts?.ready.then(()=>{if(performance.now()<3500)make()})}
-
 /* rəqəmlər, menyu işarəsi, geri sayım */
 const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);if(calm)return;const n=+e.target.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});document.querySelectorAll('[data-n]').forEach(x=>cnt.observe(x));
 const nav=[...document.querySelectorAll('#nv a:not(.b)')],spy=new IntersectionObserver(es=>es.forEach(e=>{const a=nav.find(x=>x.hash==='#'+e.target.id);if(a)a.classList.toggle('on',e.isIntersecting)}),{rootMargin:'-45% 0px -54% 0px'});nav.forEach(a=>spy.observe(document.querySelector(a.hash)));
-const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),left=Math.round((new Date(2027,0,30)-d0)/864e5);
-if(left<-1)$('nx').hidden=true;else $('left').textContent=left>0?`${left} gün qalıb`:'Bu gün';
-
 /* birbaşa paylaşım linki */
 const m0=location.hash.match(/^#p-(.+)$/);if(m0&&by(m0[1])>=0)open(by(m0[1]));
 }
