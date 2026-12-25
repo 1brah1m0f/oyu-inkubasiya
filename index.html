@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OYU Startap və İnkubasiya Mərkəzi</title>
+<meta name="description" content="Odlar Yurdu Universitetinin Startap və İnkubasiya Mərkəzi: proqramlar, hakatonlar, təlimlər və müraciət.">
+<meta property="og:title" content="OYU Startap və İnkubasiya Mərkəzi">
+<meta property="og:description" content="Tələbə ideyaları üçün startap mərkəzi. Proqramlar, tədbirlər və müraciət.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://oyu-inkubasiya.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:HG;src:url(fonts/hg-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:HG;src:url(fonts/hg.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2190-2193,U+2212}
+:root{color-scheme:light;--ink:#10253c;--body:#4a5b6e;--line:#dbe2ea;--navy:#17426f;--deep:#0f2f51;--pale:#f4f7fa}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--body);font:400 17px/1.6 HG,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:100%;height:auto}a{color:inherit}
+h1,h2,h3,dt,b,label,legend{color:var(--ink)}
+h1{font-weight:600;font-size:clamp(38px,5.2vw,62px);line-height:1.06;letter-spacing:-.028em;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(29px,3.1vw,38px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+h3{font-weight:600;font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}.s{padding-block:clamp(64px,8.5vw,116px)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--navy);border-radius:8px;background:var(--navy);color:#fff;font:600 16px/1 HG,Arial,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b:hover{background:var(--deep)}.b.o{background:#fff;color:var(--ink);border-color:#c3ceda}.b.o:hover{border-color:var(--ink)}
+.l{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:#a9bed4;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-block;padding-block:8px}.l:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid #2473b8;outline-offset:3px;border-radius:4px}
+/* başlıq */
+header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:32px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.2;font-size:16px}.logo img{width:46px;height:46px}
+nav{display:flex;align-items:center;gap:30px}nav a:not(.b){text-decoration:none;color:var(--ink);font-size:16px;padding-block:10px}nav a:not(.b):hover{color:#2473b8}
+#mb{display:none}
+/* giriş */
+.hero{padding-top:clamp(44px,6vw,84px)}.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 72px;align-items:end}
+.top p{font-size:18px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ph{display:grid;grid-template-columns:1.72fr 1fr;grid-template-rows:1fr 1fr;gap:12px;margin-top:clamp(36px,5vw,64px);aspect-ratio:1160/520}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:10px;min-height:0}.ph img:first-child{grid-row:1/3;object-position:50% 40%}.ph img:nth-child(2){object-position:50% 58%}.ph img:nth-child(3){object-position:50% 35%}
+/* növbəti */
+.next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 40px;align-items:center;margin-top:clamp(28px,4vw,48px);padding:26px 30px;border:1px solid var(--line);border-radius:10px}
+.next time{color:var(--ink);font-weight:600;font-size:17px;line-height:1.35;padding-right:40px;border-right:1px solid var(--line)}.next time b{display:block;font-weight:600;font-size:30px;letter-spacing:-.02em}
+.next p{margin-top:4px;font-size:16px}
+/* iki sütun */
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 72px}.g>div:first-child>p{margin-top:14px;max-width:26em}
+.rows>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;padding-block:28px;border-top:1px solid var(--line);align-items:start}.rows>li:last-child{border-bottom:1px solid var(--line)}
+.rows .l{padding-block:2px}.rows p{margin-top:6px;max-width:36em}.rows .m{color:var(--ink);font-weight:500}
+/* tədbirlər */
+.pale{background:var(--pale)}.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:36px}
+.feat img{width:100%;height:100%;object-fit:cover}.feat>div{padding:clamp(24px,3.4vw,44px)}.feat h3{font-size:26px;letter-spacing:-.018em}.feat p{margin-top:10px}
+.win{margin-top:22px}.win div{display:flex;justify-content:space-between;padding-block:11px;border-top:1px solid var(--line)}.win dt{font-weight:600}.win dd{color:var(--ink);font-variant-numeric:tabular-nums}.feat .l{margin-top:12px}
+.ev{margin-top:20px}.ev li{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:4px 32px;padding-block:24px;border-bottom:1px solid var(--line)}.ev time{color:var(--ink);line-height:1.6}.ev p{margin-top:4px;max-width:38em}.ev .l{padding-block:0;align-self:start;line-height:1.6}
+.pt{margin-top:clamp(48px,6vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 72px}.pt ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 24px;color:var(--ink)}
+/* icmalar */
+.co{border:1px solid var(--line);border-radius:10px;padding:clamp(24px,3.4vw,40px)}.co h3{font-size:26px;letter-spacing:-.018em}.co p{margin:12px 0 20px;max-width:38em}.co+.own{margin-top:26px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+/* biz */
+.ab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 80px;align-items:center}.ab img{width:100%;border-radius:10px}.ab h2+p{margin-top:18px;font-size:18px}
+.pp{margin-top:28px;border-top:1px solid var(--line)}.pp div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-block:13px;border-bottom:1px solid var(--line)}.pp dt{font-weight:600}.fn{margin-top:14px;font-size:15px}
+/* forma */
+form,.done{display:grid;gap:20px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3.4vw,40px)}form[hidden],.done[hidden]{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}label{display:block;font-weight:600;font-size:16px;margin-bottom:7px}
+input,select,textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid #b9c6d3;border-radius:8px;background:#fff;color:var(--ink);font:400 16px/1.45 HG,Arial,sans-serif}textarea{min-height:128px;resize:vertical}
+select{appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2310253c' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center}
+input:focus,select:focus,textarea:focus{outline:2px solid #2473b8;outline-offset:0;border-color:#2473b8}.err{color:#b3261e;font-weight:500}.err:empty{display:none}form .b{justify-self:start}.done .acts{margin:0}.done textarea{min-height:210px}
+footer{background:var(--deep);color:#c6d5e4}footer .w{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr;gap:32px 48px;padding-block:52px}footer .logo{color:#fff;align-self:start}footer .logo img{width:60px;height:60px}footer address{font-style:normal}footer li a{display:inline-block;padding-block:0 8px;text-decoration:none}footer li a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ #mb{display:inline-flex}nav{display:none}header.on nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px 20px}header.on nav a:not(.b){padding-block:13px;border-bottom:1px solid var(--line)}header.on nav .b{margin-top:16px}
+ .top,.g,.ab,.feat,.pt{grid-template-columns:minmax(0,1fr)}.feat img{aspect-ratio:3/2}.next{grid-template-columns:minmax(0,1fr)}.next time{border:0;padding:0}.next .b{justify-self:start}
+ .ev li{grid-template-columns:minmax(0,1fr)}.ab img{aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}
+}
+@media(max-width:620px){.ph{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto;gap:8px}.ph img:first-child{grid-row:1;grid-column:1/3;aspect-ratio:4/3}.ph img:not(:first-child){aspect-ratio:4/3}.rows>li,.two,footer .w{grid-template-columns:minmax(0,1fr)}.next{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w">
+  <a class="logo" href="#top"><img src="img/logo.webp" alt="" width="46" height="46"><span>OYU Startap və<br>İnkubasiya Mərkəzi</span></a>
+  <button class="b o" id="mb" type="button" aria-expanded="false" aria-controls="nv">Menyu</button>
+  <nav id="nv" aria-label="Əsas menyu"><a href="#proqramlar">Proqramlar</a><a href="#tedbirler">Tədbirlər</a><a href="#icmalar">İcmalar</a><a href="#biz">Haqqımızda</a><a class="b" href="#muraciet">Müraciət et</a></nav>
+</div></header>
+<main id="top">
+<section class="hero w">
+  <div class="top"><h1>Tələbə ideyaları üçün startap mərkəzi</h1>
+    <div><p>Odlar Yurdu Universitetində hakaton, bootcamp və təlimlər keçiririk. Tələbələrə komanda qurmaqda və ideyanı prototipə çatdırmaqda kömək edirik.</p><div class="acts"><a class="b" href="#muraciet">Müraciət et</a><a class="b o" href="#proqramlar">Proqramlara bax</a></div></div></div>
+  <div class="ph"><img src="img/cheque.webp" width="1059" height="705" alt="CyberAI Hackathon qalibi ZeroTrace komandası səhnədə 3000 manatlıq çeklə"><img src="img/stage.webp" width="900" height="599" alt="Hakatonun sonunda təşəkkürnamə alan gənclər səhnədə"><img src="img/workshop.webp" width="820" height="543" alt="Blokçeyn təlimində spikeri dinləyən tələbələr"></div>
+  <div class="next"><time datetime="2027-01-30"><b>30–31 yanvar</b>2027, Bakı</time><div><h3>n8n və Avtomatlaşdırma Hakatonu</h3><p>Növbəti tədbir. Yeniders, AWS Student Builder Group OYU və Luhive ilə birgə. Əvvəlcə yeniders.com-da hesab aç, qeydiyyatda həmin istifadəçi adı lazım olacaq.</p></div><a class="b o" href="https://yeniders.com" target="_blank" rel="noopener">yeniders.com-a keç</a></div>
+</section>
+
+<section id="proqramlar" class="s w"><div class="g">
+  <div><h2>Proqramlar</h2><p>Hansının sənə uyğun olduğunu bilmirsənsə, istənilən birinə yaz, düzgün yerə yönləndirəcəyik.</p></div>
+  <ul class="rows">
+    <li><div><h3>İnkubasiya</h3><p>İdeyası olan, amma haradan başlayacağını bilməyənlər üçün. Mentorla problemi və istifadəçini dəqiqləşdirir, komandanı yığır, ilk versiyanı qurursan.</p></div><a class="l" href="#muraciet" data-p="0">İdeyanı göndər</a></li>
+    <li><div><h3>Startup Bootcamp</h3><p>Startapın necə qurulduğunu öyrənir və öz layihən üzərində işləyirsən. Bir ay davam edir, sonda komandalar Demo Day-də çıxış edir.</p></div><a class="l" href="#muraciet" data-p="1">Bootcampa yazıl</a></li>
+    <li><div><h3>Hakaton komandaları</h3><p>Hakatona və ya ideatona getmək istəyən, amma komandası olmayanlar üçün. Səni uyğun tələbələrlə tanış edirik, komandaya mentor kömək edir.</p></div><a class="l" href="#muraciet" data-p="2">Komanda tap</a></li>
+    <li><div><h3>Təlim və workshoplar</h3><p>İndiyədək kibertəhlükəsizlik, blokçeyn və oyun hazırlama üzrə keçirilib. Öyrənmək istədiyin mövzunu təklif edə bilərsən.</p></div><a class="l" href="#muraciet" data-p="3">Mövzu təklif et</a></li>
+  </ul>
+</div></section>
+
+<section id="tedbirler" class="pale s"><div class="w">
+  <h2>Keçirdiyimiz tədbirlər</h2>
+  <article class="feat"><img src="img/hall.webp" width="1000" height="665" alt="CyberAI Hackathon-un açılışında zalda oturan qonaqlar və iştirakçılar"><div><h3>OYU CyberAI Hackathon</h3><p>17–18 noyabr 2026. Süni intellekt və kibertəhlükəsizlik üzrə iki günlük hakaton. Finala 10 komanda çıxdı.</p>
+    <dl class="win"><div><dt>ZeroTrace</dt><dd>1-ci yer, 3000 AZN</dd></div><div><dt>Lucy</dt><dd>2-ci yer, 2000 AZN</dd></div><div><dt>RedAct</dt><dd>3-cü yer, 1000 AZN</dd></div></dl><a class="l" href="https://oyu.luhive.com/oyu-cyberai-hackathon-2026" target="_blank" rel="noopener">Hakatonun səhifəsi</a></div></article>
+  <ul class="ev">
+    <li><time datetime="2026-12-17">17 dekabr 2026</time><div><h3>CyberStart: kibertəhlükəsizliyə ilk addım</h3><p>Red Team və Blue Team necə işləyir, real hücum və müdafiə nümunələri. OYU IT Klubu və BakuSec ilə birgə.</p></div><a class="l" href="https://oyu.luhive.com/cyberstart-kibertehlukesizliye-ilk-addim" target="_blank" rel="noopener" aria-label="CyberStart haqqında ətraflı">Ətraflı</a></li>
+    <li><time datetime="2026-12-08">8 dekabr 2026</time><div><h3>Blokçeyn texnologiyası və virtual aktivlər</h3><p>Binance Academy ilə görüş: demo treydinq sessiyası, Kahoot yarışı və tanışlıq.</p></div><a class="l" href="https://oyu.luhive.com/blokceyn-texnologiyasi-ve-virtual-aktivler-reqemsal-maliyye-" target="_blank" rel="noopener" aria-label="Blokçeyn təlimi haqqında ətraflı">Ətraflı</a></li>
+    <li><time datetime="2026-05-21">21–23 may 2026</time><div><h3>OYU GameDev Bootcamp</h3><p>IGDA Azerbaijan ilə. Bir aylıq dərslərin sonunda game jam: 13 komanda, 64 iştirakçı, 16 000 dollar mükafat fondu.</p></div><a class="l" href="https://hackathonhost.com/events/oyu-gamedev-bootcamp-2026" target="_blank" rel="noopener" aria-label="GameDev Bootcamp nəticələri">Nəticələr</a></li>
+    <li><time datetime="2026">2026</time><div><h3>OYU Startup Bootcamp</h3><p>60 iştirakçı bir ay layihəsi üzərində işlədi və Demo Day-də təqdim etdi.</p></div></li>
+  </ul>
+  <div class="pt"><h3>Tədbirlərimizin tərəfdaş və sponsorları</h3><ul id="pt"></ul></div>
+</div></section>
+
+<section id="icmalar" class="s w"><div class="g">
+  <div><h2>Nəzdimizdəki icmalar</h2><p>Mərkəzin altında öz komandası və öz tədbirləri olan tələbə qrupları.</p></div>
+  <div><article class="co"><h3>AWS Student Builder Group OYU</h3><p>Amazon Web Services-in tələbə proqramının universitetimizdəki qrupu. Bulud texnologiyaları və süni intellekt üzrə tədbirlər keçirir. Rəhbəri Şıxı İbrahimovdur.</p><a class="b" href="#muraciet" data-p="4">Qrupa qoşul</a></article>
+  <p class="own"><b>Öz icmanı qurmaq istəyirsən?</b> <a class="l" href="#muraciet" data-p="5">Təklifini göndər</a></p></div>
+</div></section>
+
+<section id="biz" class="w" style="padding-bottom:clamp(64px,8.5vw,116px)"><div class="ab">
+  <div><h2>Haqqımızda</h2><p>Mərkəz ideyası olan tələbəni mentor, komanda və tərəfdaşla bir araya gətirir. Hakaton və bootcamp təşkil edir, erkən mərhələdə olan layihələrə məsləhət veririk.</p>
+  <dl class="pp"><div><dt>Mərkəzin rəhbəri</dt><dd>Rəvanə Göyüşlü</dd></div><div><dt>Koordinator</dt><dd>Şıxı İbrahimov</dd></div><div><dt>İcma</dt><dd>142 nəfər</dd></div><div><dt>Verilən sertifikat</dt><dd>149</dd></div></dl><p class="fn">İcma və sertifikat sayı 25 dekabr 2026 tarixinədir.</p></div>
+  <img src="img/desk.webp" width="640" height="680" alt="Hakatonun qeydiyyat masasında üç təşkilatçı iştirakçını qarşılayır">
+</div></section>
+
+<section id="muraciet" class="pale s"><div class="w g">
+  <div><h2>Müraciət</h2><p>Formanı doldur, müraciətin mətni hazır olacaq. Onu kopyalayıb Instagram-da @oyu.incubation hesabına göndər.</p><p>Mentor və tərəfdaşlar da buradan yaza bilər.</p></div>
+  <div><form id="f" novalidate>
+    <div><label for="ne">Nə üçün yazırsan?</label><select id="ne"></select></div>
+    <div class="two"><div><label for="ad">Ad, soyad</label><input id="ad" autocomplete="name"></div><div><label for="elaqe">Telefon və ya email</label><input id="elaqe"></div></div>
+    <div><label for="oxu">Fakültə və kurs, yaxud iş yeri</label><input id="oxu"></div>
+    <div><label for="metn" id="ml"></label><textarea id="metn"></textarea></div>
+    <p class="err" id="err" role="alert"></p><button class="b">Mətni hazırla</button></form>
+  <div class="done" id="done" hidden><h3 tabindex="-1" id="dh">Mətn hazırdır, indi göndər</h3><textarea id="out" readonly aria-label="Müraciətin mətni"></textarea>
+    <div class="acts"><button class="b" type="button" id="copy">Mətni kopyala</button><a class="b o" href="https://ig.me/m/oyu.incubation" target="_blank" rel="noopener">Instagram-da yaz</a><button class="b o" type="button" id="back">Düzəliş et</button></div><p id="cs" role="status">Əvvəl kopyala, sonra Instagram mesajına yapışdır.</p></div></div>
+</div></section>
+</main>
+<footer><div class="w">
+  <a class="logo" href="#top"><img src="img/logo.webp" alt="" width="60" height="60"><span>Odlar Yurdu Universiteti<br>Startap və İnkubasiya Mərkəzi</span></a>
+  <address>Koroğlu Rəhimov küçəsi 13<br>Bakı, AZ1072</address>
+  <ul><li><a href="https://www.instagram.com/oyu.incubation/">Instagram</a></li><li><a href="https://oyu.luhive.com">Tədbirlər Luhive-da</a></li><li><a href="https://oyu.edu.az">oyu.edu.az</a></li></ul>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('pt').innerHTML=['Holberton School Azerbaijan','Binance Academy','IGDA Azerbaijan','İRİA','Digital Azerbaijan','NAIC','AKTA','Azerbaijan Startup Community','MegaSec','RCT','BakuSec','OYU IT Klubu'].map(x=>`<li>${x}</li>`).join('');
+const P=[['İnkubasiya','İdeyanı qısaca yaz'],['Startup Bootcamp','Bootcampda nə üzərində işləmək istəyirsən?'],['Hakaton komandası','Nə bacarırsan və hansı hakatona baxırsan?'],['Təlim və workshop','Hansı mövzunu öyrənmək istəyirsən?'],['AWS Student Builder Group','Niyə qoşulmaq istəyirsən?'],['Yeni icma','Hansı icmanı qurmaq istəyirsən?'],['Mentor olmaq','Hansı sahədə kömək edə bilərsən?'],['Tərəfdaşlıq','Necə əməkdaşlıq təklif edirsən?']];
+$('ne').innerHTML=P.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+const sync=()=>{$('ml').textContent=P[$('ne').value][1]},form=on=>{$('f').hidden=!on;$('done').hidden=on},v=i=>$(i).value.trim();
+$('ne').addEventListener('change',sync);sync();
+document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{form(true);$('ne').value=a.dataset.p;sync()}));
+const menu=on=>{$('hd').classList.toggle('on',on);$('mb').setAttribute('aria-expanded',on);$('mb').textContent=on?'Bağla':'Menyu'};
+$('mb').addEventListener('click',()=>menu(!$('hd').classList.contains('on')));$('nv').addEventListener('click',e=>e.target.closest('a')&&menu(false));
+$('f').addEventListener('submit',e=>{e.preventDefault();
+  const m=[['ad','ad və soyad'],['elaqe','telefon və ya email'],['metn','son sualın cavabı']].filter(([i])=>!v(i));
+  if(m.length){$('err').textContent='Bunlar boş qalıb: '+m.map(x=>x[1]).join(', ')+'.';$(m[0][0]).focus();return}
+  $('err').textContent='';const p=P[$('ne').value];
+  $('out').value=[`Müraciət: ${p[0]}`,`Ad, soyad: ${v('ad')}`,`Əlaqə: ${v('elaqe')}`,...(v('oxu')?[`Fakültə / iş yeri: ${v('oxu')}`]:[]),'',p[1],v('metn')].join('\n');form(false);$('dh').focus()});
+$('back').addEventListener('click',()=>form(true));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('cs').textContent='Kopyalandı. İndi Instagram-da yapışdırıb göndər.'}catch{$('out').focus();$('out').select();$('cs').textContent='Mətn seçildi, əl ilə kopyala.'}});
+}
+</script>
+</body>
+</html>
