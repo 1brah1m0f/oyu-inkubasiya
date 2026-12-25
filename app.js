@@ -71,25 +71,9 @@ document.querySelectorAll('.shot').forEach(s=>{const l=s.querySelector('.lens'),
   const at=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=1.9;if(x<0||y<0||x>r.width||y>r.height){s.classList.remove('z');return}s.classList.add('z');l.style.translate=`${x}px ${y}px`;l.style.backgroundSize=`${im.offsetWidth*k}px auto`;l.style.backgroundPosition=`${91-x*k}px ${91-y*k}px`};
   s.addEventListener('pointermove',at);s.addEventListener('pointerdown',at);['pointerleave','pointercancel'].forEach(n=>s.addEventListener(n,()=>s.classList.remove('z')))});
 
-/* oyun konsolu */
-const itch='https://okaniyev.itch.io/',mi='https://mahammad-maharramli.itch.io/';
-const ST=[{n:'DevOra',d:'Azərbaycandan üç nəfərlik oyun studiyası. Dörd oyunu var, üçü game jam-lərdə yaranıb.',w:'Mərkəzin game jam-ində 5-ci yer',l:[['Studiyanın saytı','https://devora-games.github.io/']],g:[['g-soccer','Soccer Packs','Futbol paketlərini açırsan, albomu doldurursan və dağınıq masanı əsl kluba çevirirsən.','Hazırlanır',itch],['g-pm','pm','Yağışlı gecədə bir evin içində keçən macəra oyunu.','GamePons Jam-də 10-cu yer',itch+'pm'],['g-gamble','GambleOrDie','İki nəfərlik strateji kart oyunu: nə vaxt hücum, nə vaxt müdafiə edəcəyini seçirsən.','GameJam+ 2026-da 19 komanda arasında 6-cı yer',itch+'gambleordie'],['g-ghost','Ghost Mirror','Tələlərlə dolu qaladasan. Ruha çevrilib divardan keçirsən, amma cəmi bir anlığa.','OU Game Jam 2026-da 5-ci yer',itch+'ghost-mirror']]},
-{n:'MegaMorph',d:'Bakıda 2025-ci ildə qurulan müstəqil studiya. Qurucusu tələbəmiz Məhəmməd Məhərrəmlidir.',w:'Mərkəzin game jam-ində 4-cü yer',l:[['Studiyanın saytı','https://megamorph.games'],['E-poçt','mailto:contact@megamorph.games']],g:[['g-echo','Echo Frame','Heç nə görmürsən, yalnız səsə qulaq asırsan. O da səni eşidir.','NeecroLearn Demo Day-də birinci yer',mi+'echo-frame'],['g-wilt','Wilt','Dağılan dünyada parkur. Nə qədər sürətli qaçsan, dünya o qədər tez dağılır.','GameJam+ 2026 üçün hazırlanıb',mi+'wilt'],['g-tether','Tetherival','Qaranlıq fantaziya dünyasında döyüş oyunu: düşmən dalğalarına tab gətir, dövranı qır.','GameSummit 2026-da nümayiş olunub',mi+'tetherival'],['g-bazar','Midnight Bazar','Lənətlənmiş gecə bazarından qaçmağa çalışırsan. Oyunun 18 fərqli sonu var.','Hazırlanır',mi+'midnight-bazar']]}];
-const con=$('con'),cv=$('scr'),cx=cv.getContext('2d'),pics={};let si=0,gi=0,pt=0;const tiny=document.createElement('canvas'),tc=tiny.getContext('2d');
-const pict=k=>pics[k]??=new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=`img/${k}.webp`});
-const paint=(i,n)=>{const W=cv.width,H=cv.height,s=Math.max(W/i.width,H/i.height),w=i.width*s,h=i.height*s;if(n>=W){cx.imageSmoothingEnabled=true;cx.drawImage(i,(W-w)/2,(H-h)/2,w,h);return}tiny.width=n;tiny.height=Math.round(n*.75);const k=n/W;tc.drawImage(i,(W-w)/2*k,(H-h)/2*k,w*k,h*k);cx.imageSmoothingEnabled=false;cx.drawImage(tiny,0,0,W,H)};
-const show=async()=>{const s=ST[si],g=s.g[gi],my=++pt;con.classList.toggle('s1',si===1);[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===si));
-  $('sd').textContent=s.d;$('sw').textContent=s.w;$('gl').innerHTML=s.g.map((x,i)=>`<li><button type="button" data-i="${i}" aria-pressed="${i===gi}">${x[1]}</button></li>`).join('');
-  $('gn').textContent=g[1];$('gt').textContent=g[2];$('gw').textContent=g[3];cv.setAttribute('aria-label',`${g[1]} oyunundan görüntü`);
-  $('ga').innerHTML=`<a class="b" href="${g[4]}" target="_blank" rel="noopener">itch.io-da aç</a>`+s.l.map(([t,u])=>`<a class="b o" href="${u}"${u.startsWith('mailto')?'':' target="_blank" rel="noopener"'}>${t}</a>`).join('');
-  const im=await pict(g[0]);if(my!==pt)return;if(calm){paint(im,cv.width);return}
-  const st=[10,16,24,40,64,110,cv.width];let k=0;const f=()=>{if(my!==pt)return;paint(im,st[k++]);if(k<st.length)setTimeout(f,55)};f()};
-const key=k=>{const n=ST[si].g.length;if(k==='l')gi=(gi+n-1)%n;else if(k==='r')gi=(gi+1)%n;else if(k==='u'||k==='d'){si=1-si;gi=0}else if(k==='b'){const o=si*4+gi;let r;do r=Math.floor(Math.random()*8);while(r===o);si=r>>2;gi=r%4}else if(k==='a'){window.open(ST[si].g[gi][4],'_blank','noopener');return}show()};
-con.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)key(b.dataset.k);else if(b.dataset.i){gi=+b.dataset.i;show();$('gl').children[gi].firstChild.focus({preventScroll:true})}else{si=[...$('tabs').children].indexOf(b);gi=0;show()}});
-con.addEventListener('keydown',e=>{const k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(k){e.preventDefault();key(k)}});
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();show();ST.forEach(s=>s.g.forEach(g=>pict(g[0])))}},{rootMargin:'600px'}).observe(con);
-document.querySelectorAll('[data-st]').forEach(a=>a.addEventListener('click',()=>{si=+a.dataset.st;gi=0;show()}));
-document.querySelectorAll('a[data-g]').forEach(a=>a.addEventListener('click',()=>$('chips').querySelector(`[data-g=${a.dataset.g}]`).click()));
+/* oyun studiyaları: layihə seçiləndə şəkli göstərilir */
+document.querySelectorAll('.gs').forEach(s=>{const li=[...s.querySelectorAll('.gl li')],im=[...s.querySelector('.gp').children];
+  li.forEach((l,i)=>l.firstChild.addEventListener('click',()=>{li.forEach((x,j)=>{x.classList.toggle('on',i===j);x.firstChild.setAttribute('aria-pressed',i===j)});im.forEach((x,j)=>x.classList.toggle('on',i===j))}))});
 
 /* yol: loqo sürüşdürdükcə yolu gedir */
 const way=$('way'),wl=[...way.querySelectorAll('li')],p0=way.querySelector('.p0'),p1=way.querySelector('.p1');let pts=[],len=0,at=0,goal=0,busy=false;
