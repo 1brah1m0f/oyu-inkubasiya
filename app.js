@@ -6,21 +6,22 @@ $('mb').addEventListener('click',()=>menu(!$('hd').classList.contains('on')));$(
 /* ---------- bloq, foto lent, yol xətti ---------- */
 const POSTS=window.POSTS,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const by=c=>POSTS.findIndex(p=>p.c===c),src=p=>p.w?`img/p/${p.c}.webp`:'img/logo.webp';
+const by=c=>POSTS.findIndex(p=>p.c===c),src=p=>p.w?`img/p/${p.c}.webp`:'img/logo.webp',ig=p=>`https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/`;
+const IG='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4.5"/><circle cx="10" cy="10" r="3.6"/><circle cx="14.3" cy="5.7" r=".6" fill="currentColor"/></svg>';
 
 /* post pəncərəsi */
 const dlg=$('dlg');let cur=-1,list=POSTS.map((_,i)=>i),from=null;
 const fill=i=>{cur=i;const p=POSTS[i];
-  $('dm').innerHTML=`<img src="${src(p)}" alt="${esc(p.t)}">`;
+  $('dm').innerHTML=`<a href="${ig(p)}" target="_blank" rel="noopener" aria-label="Paylaşımı Instagram-da aç"><img src="${src(p)}" alt="${esc(p.t)}"></a>`;
   $('dt').textContent=p.t;$('di').textContent=`${p.d}, ${p.by}`;
-  $('da').innerHTML=(p.w&&(p.v||p.m)?`<button class="b" type="button" id="em">${p.v?'Videoya bax':'Bütün şəkillərə bax'}</button>`:'')+`<a class="b o" href="https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/" target="_blank" rel="noopener">Instagram-da aç</a>`;
+  $('da').innerHTML=(p.w&&(p.v||p.m)?`<button class="b" type="button" id="em">${p.v?'Videoya bax':'Bütün şəkillərə bax'}</button>`:'')+`<a class="b o" href="${ig(p)}" target="_blank" rel="noopener">Instagram-da aç</a>`;
   $('db').innerHTML=p.b?esc(p.b).replace(/(^|\s)(#[^\s#]+)/g,'$1<em>$2</em>'):'Bu paylaşımın mətni yoxdur.';
   $('em')?.addEventListener('click',e=>{e.target.remove();$('dm').innerHTML=`<iframe src="https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/embed/" title="Instagram paylaşımı" allow="autoplay;encrypted-media;fullscreen" loading="eager"></iframe>`});
   dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;
   const k=list.indexOf(i);$('dp').disabled=k<=0;$('dn').disabled=k<0||k>=list.length-1;$('dp').style.opacity=$('dp').disabled?.35:1;$('dn').style.opacity=$('dn').disabled?.35:1};
 const vt=(f,done)=>{if(!document.startViewTransition||calm){f();done?.();return}const t=document.startViewTransition(f);t.finished.finally(()=>done?.())};
 const open=(i,el)=>{const im=el?.querySelector('img');from=el||null;if(im)im.style.viewTransitionName='post';
-  vt(()=>{if(im)im.style.viewTransitionName='';fill(i);dlg.showModal();document.documentElement.style.overflow='hidden';const d=$('dm').firstChild;if(im)d.style.viewTransitionName='post'},()=>{const d=$('dm').firstChild;if(d)d.style.viewTransitionName=''});
+  vt(()=>{if(im)im.style.viewTransitionName='';fill(i);dlg.showModal();document.documentElement.style.overflow='hidden';const d=$('dm').querySelector('img');if(im)d.style.viewTransitionName='post'},()=>{const d=$('dm').querySelector('img');if(d)d.style.viewTransitionName=''});
   history.replaceState(null,'','#p-'+POSTS[i].c)};
 const shut=()=>{if(!dlg.open)return;const im=from?.isConnected&&from.querySelector('img'),d=$('dm').querySelector('img');const ok=im&&d&&im.src===d.src;if(ok)d.style.viewTransitionName='post';
   vt(()=>{dlg.close();$('dm').innerHTML='';document.documentElement.style.overflow='';if(ok)im.style.viewTransitionName='post'},()=>{if(im)im.style.viewTransitionName=''});
@@ -29,12 +30,12 @@ const step=n=>{const k=list.indexOf(cur)+n;if(k>=0&&k<list.length){fill(list[k])
 $('dx').addEventListener('click',shut);$('dp').addEventListener('click',()=>step(-1));$('dn').addEventListener('click',()=>step(1));
 dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});dlg.addEventListener('click',e=>e.target===dlg&&shut());
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b&&!moved){list=POSTS.map((_,i)=>i);if(b.closest('#posts'))list=hits;open(by(b.dataset.post),b)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b&&!moved){list=POSTS.map((_,i)=>i);const c=b.closest('#posts li');if(c)list=hits;open(by(b.dataset.post),c||b)}});
 
 /* bloq siyahısı */
 const G=[['','Hamısı'],['h','Hakatonlar'],['t','Təlimlər'],['u','Tələbə uğurları'],['x','Xəbərlər']];let g='',shown=12,hits=[];const page=12;
 $('chips').innerHTML=G.map(([k,n])=>`<button type="button" data-g="${k}" aria-pressed="${k===''}">${n} <span>${k?POSTS.filter(p=>p.g===k).length:POSTS.length}</span></button>`).join('');
-const card=(p,n)=>`<li class="new" style="--n:${n}"><button type="button" data-post="${p.c}"><span class="pic${p.w?'':' no'}"><img src="${src(p)}" alt="" loading="lazy"${p.w?` width="${p.w}" height="${p.h}"`:''}></span><b>${esc(p.t)}</b><time>${p.d}</time></button></li>`;
+const card=(p,n)=>`<li class="new" style="--n:${n}"><a class="pic${p.w?'':' no'}" href="${ig(p)}" target="_blank" rel="noopener" aria-label="Instagram-da aç: ${esc(p.t)}"><img src="${src(p)}" alt="" loading="lazy"${p.w?` width="${p.w}" height="${p.h}"`:''}><i>${IG}</i></a><button type="button" data-post="${p.c}"><b>${esc(p.t)}</b><time>${p.d}</time></button></li>`;
 const low=t=>t.toLocaleLowerCase('az');
 const draw=add=>{const q=low($('q').value.trim());hits=POSTS.map((_,i)=>i).filter(i=>{const p=POSTS[i];return(!g||p.g===g)&&(!q||low(p.t+' '+p.b+' '+p.d).includes(q))});
   const el=$('posts'),part=hits.slice(add?shown-page:0,shown).map((i,n)=>card(POSTS[i],n)).join('');add?el.insertAdjacentHTML('beforeend',part):el.innerHTML=part;
