@@ -116,17 +116,18 @@ way.classList.add('on');lay();addEventListener('scroll',track,{passive:true});le
 
 /* giriş: loqolar düşür, tutub atmaq olur */
 const play=$('play');play.addEventListener('dragstart',e=>e.preventDefault());
-if(!calm&&window.Matter){const{Engine,Bodies,Body,Composite}=Matter,ts=[...play.children];let E,W,H,B=[],grab=null,vis=true,prev=0,acc=0,far=false;
+if(!calm&&window.Matter){const{Engine,Bodies,Body,Composite,Sleeping}=Matter,ts=[...play.children];let E,W,H,B=[],grab=null,vis=true,prev=0,acc=0,far=false;
   const make=()=>{play.classList.remove('on');const sz=ts.map(t=>(t.style.transform='',[t.offsetWidth,t.offsetHeight]));play.classList.add('on');W=play.clientWidth;H=play.clientHeight;
-    E=Engine.create({gravity:{y:1.15}});const o={isStatic:true,friction:.2};Composite.add(E.world,[Bodies.rectangle(W/2,H+40,W+400,100,o),Bodies.rectangle(-38,H/2-1500,100,H+4000,o),Bodies.rectangle(W+38,H/2-1500,100,H+4000,o)]);
-    const ord=[3,1,7,2,0,8,5,4,6,10,9,11];B=ts.map((t,i)=>{const[w,h]=sz[i],k=ord.indexOf(i),x=Math.max(w/2+4,Math.min(W-w/2-4,W*(((k*.381966)+.16)%1))),p={inertia:Infinity,friction:.04,frictionAir:.012,restitution:.28,density:.001},y=-90-k*95;const b=i===0?Bodies.circle(x,y,w/2,p):Bodies.rectangle(x,y,w,h,{...p,chamfer:{radius:Math.min(20,h/4)}});b.w=w;b.h=h;Composite.add(E.world,b);return b})};
-  const draw=()=>B.forEach((b,i)=>ts[i].style.transform=`translate(${b.position.x-b.w/2}px,${b.position.y-b.h/2}px)`);
-  const loop=t=>{if(!vis){prev=0;return}acc=Math.min(60,acc+(prev?t-prev:16));prev=t;while(acc>=16.6){if(grab){const b=grab.b,c=v=>Math.max(-38,Math.min(38,v));Body.setVelocity(b,{x:c((grab.x-b.position.x)*.3),y:c((grab.y-b.position.y)*.3)})}Engine.update(E,16.6);acc-=16.6}draw();requestAnimationFrame(loop)};
+    E=Engine.create({gravity:{y:1.15},enableSleeping:true});const o={isStatic:true,friction:.2};Composite.add(E.world,[Bodies.rectangle(W/2,H+40,W+400,100,o),Bodies.rectangle(-38,H/2-1500,100,H+4000,o),Bodies.rectangle(W+38,H/2-1500,100,H+4000,o)]);
+    const ord=[3,1,7,2,0,8,5,4,6,10,9,11];B=ts.map((t,i)=>{const[w,h]=sz[i],k=ord.indexOf(i),x=Math.max(w/2+4,Math.min(W-w/2-4,W*(((k*.381966)+.16)%1))),p={inertia:Infinity,friction:.04,frictionAir:.012,restitution:.28,density:.001,sleepThreshold:25},y=-90-k*95;const b=i===0?Bodies.circle(x,y,w/2,p):Bodies.rectangle(x,y,w,h,{...p,chamfer:{radius:Math.min(20,h/4)}});b.w=w;b.h=h;Composite.add(E.world,b);return b})};
+  const draw=()=>B.forEach((b,i)=>{const v=`translate(${(b.position.x-b.w/2).toFixed(1)}px,${(b.position.y-b.h/2).toFixed(1)}px)`;if(b.v!==v)ts[i].style.transform=b.v=v});
+  const loop=t=>{if(!vis){prev=0;return}acc=Math.min(60,acc+(prev?t-prev:16));prev=t;while(acc>=16.6){if(grab){wake();const b=grab.b,c=v=>Math.max(-38,Math.min(38,v));Body.setVelocity(b,{x:c((grab.x-b.position.x)*.3),y:c((grab.y-b.position.y)*.3)})}Engine.update(E,16.6);acc-=16.6}draw();requestAnimationFrame(loop)};
+  const wake=()=>B.forEach(b=>Sleeping.set(b,false));
   const loc=e=>{const r=play.getBoundingClientRect();return[e.clientX-r.left,Math.min(H-10,e.clientY-r.top)]};
   play.addEventListener('pointerdown',e=>{far=false;const i=ts.indexOf(e.target.closest('.t'));if(i<0)return;const[x,y]=loc(e);grab={b:B[i],x,y,sx:e.clientX,sy:e.clientY,id:e.pointerId,t:ts[i]};ts[i].classList.add('hold')});
   addEventListener('pointermove',e=>{if(!grab||e.pointerId!==grab.id)return;[grab.x,grab.y]=loc(e);if(Math.hypot(e.clientX-grab.sx,e.clientY-grab.sy)>7)far=true});
   const off=()=>{if(grab){grab.t.classList.remove('hold');grab=null}};addEventListener('pointerup',off);addEventListener('pointercancel',off);
-  play.addEventListener('click',e=>{const t=e.target.closest('.t');if(t){if(far){e.preventDefault();e.stopPropagation()}return}const[x]=loc(e);B.forEach(b=>Body.setVelocity(b,{x:(b.position.x-x)/W*10+(Math.random()-.5)*8,y:-9-Math.random()*9}))},true);
+  play.addEventListener('click',e=>{const t=e.target.closest('.t');if(t){if(far){e.preventDefault();e.stopPropagation()}return}const[x]=loc(e);wake();B.forEach(b=>Body.setVelocity(b,{x:(b.position.x-x)/W*10+(Math.random()-.5)*8,y:-9-Math.random()*9}))},true);
   make();draw();requestAnimationFrame(loop);
   new IntersectionObserver(([e])=>{const w=vis;vis=e.isIntersecting;if(vis&&!w)requestAnimationFrame(loop)}).observe(play);
   let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ow){ow=innerWidth;make()}});
