@@ -1,6 +1,5 @@
 {
 const $=i=>document.getElementById(i);
-$('pt').innerHTML=['Holberton School Azerbaijan','Xsolla','Coders Azerbaijan','GDG Baku','Binance Academy','IGDA Azerbaijan','İRİA','Digital Azerbaijan','NAIC','AKTA','Azerbaijan Startup Community','MegaSec','RCT','BakuSec','OYU IT Klubu','Luhive'].map(x=>`<li>${x}</li>`).join('');
 const menu=on=>{$('hd').classList.toggle('on',on);$('mb').setAttribute('aria-expanded',on);$('mb').textContent=on?'Bağla':'Menyu'};
 $('mb').addEventListener('click',()=>menu(!$('hd').classList.contains('on')));$('nv').addEventListener('click',e=>e.target.closest('a')&&menu(false));
 
