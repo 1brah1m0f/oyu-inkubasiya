@@ -43,7 +43,7 @@ His latest project is Sərfəli Səbət, a service that compares prices in Azerb
 
 He completed the Full Stack Web Development program at Div Academy in December 2026. He holds a first-degree diploma in front-end development.
 
-He founded the game studio HamsterGang, which was accepted into the Gamepons Compass IV incubation program. The studio has released the games Donertective and After Zero.
+With his team he took 5th place at Gameponsjam Vol. 5 and was accepted into the Gamepons Compass IV game incubation program. After this success they founded the game studio HamsterGang, which has released the games Donertective and After Zero.
 
 Results:
 • ICPC Azerbaijan: qualified for the regional round in 2024, 2025 and 2026
@@ -66,7 +66,7 @@ Son layihəsi Sərfəli Səbətdir: Azərbaycan supermarketlərində qiymətlər
 
 Div Academy-nin Full Stack Web Development proqramını 2026-cı ilin dekabrında bitirib. Frontend üzrə I dərəcəli diplomu var.
 
-HamsterGang oyun studiyasının təsisçisidir. Studiya Gamepons Compass IV inkubasiya proqramına qəbul olunub, Donertective və After Zero oyunlarını buraxıb.
+Komandası ilə Gameponsjam Vol. 5-də 5-ci yeri qazanaraq Gamepons Compass IV oyun inkubasiya proqramına qəbul olunub. Bu uğurdan sonra HamsterGang oyun studiyasını qurublar. Studiya Donertective və After Zero oyunlarını buraxıb.
 
 Nəticələri:
 • ICPC Azerbaijan: 2024, 2025 və 2026-cı illərdə regional mərhələyə vəsiqə
