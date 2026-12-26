@@ -76,7 +76,7 @@ Nəticələri:
 const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
   $('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});
   $('db').lang=document.documentElement.lang;$('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};
-document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');from=b;im.style.viewTransitionName='post';
+document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>{const bx=b.closest('.str>li')||b,im=bx.querySelector('img');from=bx;im.style.viewTransitionName='post';
   vt(()=>{im.style.viewTransitionName='';fillWho(WHO[b.dataset.who],im);dlg.showModal();document.documentElement.style.overflow='hidden';$('dm').firstChild.style.viewTransitionName='post'},()=>{const d=$('dm').querySelector('img');if(d)d.style.viewTransitionName=''})}));
 const vt=(f,done)=>{if(!document.startViewTransition||calm){f();done?.();return}const t=document.startViewTransition(f);t.finished.finally(()=>done?.())};
 const open=(i,el)=>{const im=el?.querySelector('img');from=el||null;if(im)im.style.viewTransitionName='post';
@@ -89,7 +89,7 @@ const step=n=>{const k=list.indexOf(cur)+n;if(k>=0&&k<list.length){fill(list[k])
 $('dx').addEventListener('click',shut);$('dp').addEventListener('click',()=>step(-1));$('dn').addEventListener('click',()=>step(1));
 dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});dlg.addEventListener('click',e=>e.target===dlg&&shut());
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b&&!moved){list=POSTS.map((_,i)=>i);const c=b.closest('#posts li');if(c)list=hits;open(by(b.dataset.post),c||b)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b&&!moved){list=POSTS.map((_,i)=>i);const c=b.closest('#posts li')||b.closest('.str>li');if(b.closest('#posts'))list=hits;open(by(b.dataset.post),c||b)}});
 
 /* bloq siyahısı */
 const G=[['',L.all],['h',L.h],['t',L.t],['u',L.u],['x',L.x]];let g='',shown=12,hits=[];const page=12;
@@ -133,6 +133,18 @@ document.querySelectorAll('.shot').forEach(s=>{const l=s.querySelector('.lens'),
 /* oyun studiyaları: layihə seçiləndə şəkli göstərilir */
 document.querySelectorAll('.gs').forEach(s=>{const li=[...s.querySelectorAll('.gl li')],im=[...s.querySelector('.gp').children];
   li.forEach((l,i)=>l.firstChild.addEventListener('click',()=>{li.forEach((x,j)=>{x.classList.toggle('on',i===j);x.firstChild.setAttribute('aria-pressed',i===j)});im.forEach((x,j)=>x.classList.toggle('on',i===j))}))});
+
+/* uğurlu tələbələr: böyük kart sürüşür, üzlər sırası seçir */
+{const s=$('str'),sl=[...s.children],fc=$('fc');let cu=-1;
+fc.innerHTML=sl.map(l=>`<button type="button" aria-label="${esc(l.querySelector('h3').textContent)}"><img src="${l.querySelector('img').getAttribute('src')}" alt="" loading="lazy" draggable="false"></button>`).join('');const th=[...fc.children];
+const pos=i=>sl[i].offsetLeft-(s.clientWidth-sl[i].offsetWidth)/2-s.offsetLeft;
+const mark=i=>{if(i===cu)return;cu=i;sl.forEach((l,k)=>{l.classList.toggle('on',k===i);l.querySelector('button').tabIndex=k===i?0:-1});th.forEach((t,k)=>t.setAttribute('aria-current',k===i));$('sp').disabled=i===0;$('sn').disabled=i===sl.length-1;const t=th[i];fc.scrollTo({left:t.offsetLeft-fc.offsetLeft-(fc.clientWidth-t.offsetWidth)/2,behavior:calm?'auto':'smooth'})};
+const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));s.scrollTo({left:pos(i),behavior:calm?'auto':'smooth'})};
+let rq=0;const see=()=>{rq=0;const m=s.scrollLeft;let b=0,d=1e9;sl.forEach((_,i)=>{const x=Math.abs(pos(i)-m);if(x<d){d=x;b=i}});mark(b)};
+s.addEventListener('scroll',()=>{rq||=requestAnimationFrame(see)},{passive:true});addEventListener('resize',()=>{rq||=requestAnimationFrame(see)});
+th.forEach((t,i)=>t.addEventListener('click',()=>go(i)));$('sp').addEventListener('click',()=>go(cu-1));$('sn').addEventListener('click',()=>go(cu+1));
+s.addEventListener('keydown',e=>{if(e.target!==s)return;if(e.key==='ArrowRight'){e.preventDefault();go(cu+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cu-1)}});
+sl.forEach((l,i)=>l.addEventListener('click',e=>{if(i!==cu){e.stopPropagation();go(i)}else if(e.target.closest('.ph'))l.querySelector('button').click()}));mark(0)}
 
 /* yol: loqo sürüşdürdükcə yolu gedir */
 const way=$('way'),wl=[...way.querySelectorAll('li')],p0=way.querySelector('.p0'),p1=way.querySelector('.p1');let pts=[],len=0,at=0,goal=0,busy=false;
