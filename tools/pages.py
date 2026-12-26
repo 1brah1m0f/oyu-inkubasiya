@@ -59,7 +59,7 @@ def startups(L,home,t,d):
         lg=re.search(r'<img class="lgo[^>]*>',tx)[0]; nm=TX(re.search(r'<h3.*?</h3>',tx)[0]); rest=tx.replace(lg,'').replace(re.search(r'<h3.*?</h3>',tx)[0],'')
         lg=re.sub(r'class="[^"]*"','',lg); tag=TAG[c][L=='en']; on=i==0
         out+=f'<li class="{c}{" on" if on else ""}" id="{nm.lower()}"><button class="rr" type="button" aria-expanded="{str(on).lower()}"><span class="tl {c}">{lg}</span><b>{nm}</b><span class="tg2">{tag}</span>{PL}</button><div class="fold"><div><span class="gn" aria-hidden="true">{nm}</span><div class="sg2"><div class="tx">{rest}</div>{shot}</div></div></div></li>'
-    return f'<div class="w sub">{bk(L,home,"startaplar")}<h1>{t}</h1><p class="ld">{d}</p><ul class="acc rs">{out}</ul></div>'
+    return f'<div class="w sub">{bk(L,home,"startaplar")}<h1>{t}</h1><p class="ld">{d}</p><ul class="acc sts">{out}</ul></div>'
 
 P=[('startaplar','startups',startups,{'az':('Startaplarımız','Mərkəzin ətrafında böyüyən komandalar, qurduqları məhsullar və əlaqə məlumatları.'),'en':('Our startups','Teams growing around the center, their products and contact details.')}),
    ('telebeler','students',students,{'az':('Uğurlu tələbələrimiz','Layihə və müsabiqələrdə uğur qazanmış tələbələrimiz.'),'en':('Our successful students','Students who have succeeded in projects and competitions.')}),
