@@ -156,13 +156,13 @@ const m0=location.hash.match(/^#p-(.+)$/);if(m0&&by(m0[1])>=0)open(by(m0[1]));
 /* kub motivi: loqodakı kub; sütunlar barmağın və ya siçanın altında qalxır */
 document.querySelectorAll('.kub').forEach(cv=>{
   const box=cv.parentElement,top=cv.dataset.k==='top',x=cv.getContext('2d');let W,H,S,cubes=[],on=false,raf=0,t0=0,P={x:-1e4,y:-1e4,f:0,go:0};
-  const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),css=v=>`rgb(${v.map(Math.round)})`,BG=[11,42,87],LOW=[[24,63,117],[8,32,68],[14,49,98]],HI=[[125,182,232],[27,78,143],[44,124,196]];
+  const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),css=v=>`rgb(${v.map(Math.round)})`,BG=[11,42,87],LOW=[[17,53,104],[9,37,78],[13,46,94]],HI=[[125,182,232],[27,78,143],[44,124,196]];
   const rnd=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)},sm=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
   const size=()=>{W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);const slim=W<900;S=slim?25:36;
     const w=S*Math.sqrt(3),old=cubes.length;cubes=[];
     for(let j=-1;j*S*1.5<H+S*4;j++)for(let i=-1;i*w<W+w;i++){const cx=i*w+(j&1?w/2:0),cy=j*S*1.5,u=cx/W,v=cy/H;
-      const see=top?(slim?sm(.5,.72,v+u*.12):sm(.44,.78,u+v*.16)*sm(-.12,.2,v)):(slim?sm(.75,.95,v+u*.08):sm(.6,.98,v+u*.16));
-      if(see<.02)continue;const n=rnd(i,j),g=see*(.12+.5*u)*(n>.45?n:.12);cubes.push({cx,cy,see,g,h:old?g:0,d:(u+(1-v)*.5)*700})}
+      const see=top?(slim?sm(.5,.72,v+u*.12):sm(.5,.85,u+v*.1)*sm(-.12,.2,v)):(slim?sm(.75,.95,v+u*.08):sm(.6,.98,v+u*.16));
+      if(see<.02)continue;const n=rnd(i,j),g=see*(n>.86?.16:0);cubes.push({cx,cy,see,g,h:old?g:0,d:(u+(1-v)*.5)*700})}
     if(calm)cubes.forEach(q=>q.h=q.g);draw();wake()};
   const poly=(c,...p)=>{x.fillStyle=c;x.strokeStyle=c;x.beginPath();for(let i=0;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.closePath();x.fill();x.stroke()};
   const draw=()=>{x.clearRect(0,0,W,H);x.lineWidth=.6;const w=S*Math.sqrt(3)/2,s=S/2;
@@ -177,5 +177,5 @@ document.querySelectorAll('.kub').forEach(cv=>{
   box.addEventListener('touchmove',e=>{at(e.touches[0]);clearTimeout(tm);tm=setTimeout(off,900)},{passive:true});box.addEventListener('pointerleave',off);
   new IntersectionObserver(([e])=>{on=e.isIntersecting;wake()}).observe(cv);new ResizeObserver(size).observe(cv)});
 /* başlıq zolağı girişin üstündə tünd, sonra ağdır */
-{const hd=$('hd'),f=()=>hd.classList.toggle('dk',scrollY<$('hero').offsetHeight-hd.offsetHeight-($('hero').offsetWidth>900?120:90));addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+{const hd=$('hd'),f=()=>hd.classList.toggle('dk',scrollY<$('hero').offsetHeight-hd.offsetHeight-reel.offsetHeight/2);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 }
