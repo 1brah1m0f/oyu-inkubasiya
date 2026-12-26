@@ -19,6 +19,23 @@ const fill=i=>{cur=i;const p=POSTS[i];
   $('em')?.addEventListener('click',e=>{e.target.remove();$('dm').innerHTML=`<iframe src="https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/embed/" title="Instagram paylaşımı" allow="autoplay;encrypted-media;fullscreen" loading="eager"></iframe>`});
   dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;
   const k=list.indexOf(i);$('dp').disabled=k<=0;$('dn').disabled=k<0||k>=list.length-1;$('dp').style.opacity=$('dp').disabled?.35:1;$('dn').style.opacity=$('dn').disabled?.35:1};
+/* öz hekayəsi olan tələbə (Instagram paylaşımı yoxdur) */
+const WHO={amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
+
+Qrup yoldaşları ilə birlikdə qurduğu DevOra oyun studiyasının art direktorudur. Komanda hazırda SOCCER PACKS adlı futbol kart oyununu hazırlayır.
+
+2026-cı ildə iştirak etdiyi tədbirlər:
+• OU Game Jam: 5-ci yer
+• GameJam+: 6-cı yer
+• GamePons Jam: 10-cu yer
+• GəncVİZYON ideyatonu: finalist
+• Odlar Yurdu GameDev Bootcamp: iştirakçı
+• Replit AI & Dev Hackathon Baku: iştirakçı`}};
+const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
+  $('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});
+  $('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};
+document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');from=b;im.style.viewTransitionName='post';
+  vt(()=>{im.style.viewTransitionName='';fillWho(WHO[b.dataset.who],im);dlg.showModal();document.documentElement.style.overflow='hidden';$('dm').firstChild.style.viewTransitionName='post'},()=>{const d=$('dm').querySelector('img');if(d)d.style.viewTransitionName=''})}));
 const vt=(f,done)=>{if(!document.startViewTransition||calm){f();done?.();return}const t=document.startViewTransition(f);t.finished.finally(()=>done?.())};
 const open=(i,el)=>{const im=el?.querySelector('img');from=el||null;if(im)im.style.viewTransitionName='post';
   vt(()=>{if(im)im.style.viewTransitionName='';fill(i);dlg.showModal();document.documentElement.style.overflow='hidden';const d=$('dm').querySelector('img');if(im)d.style.viewTransitionName='post'},()=>{const d=$('dm').querySelector('img');if(d)d.style.viewTransitionName=''});
