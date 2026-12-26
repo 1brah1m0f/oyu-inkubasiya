@@ -120,6 +120,9 @@ document.querySelectorAll('.shot').forEach(s=>{const l=s.querySelector('.lens'),
   const at=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=1.9;if(x<0||y<0||x>r.width||y>r.height){s.classList.remove('z');return}s.classList.add('z');l.style.translate=`${x}px ${y}px`;l.style.backgroundSize=`${im.offsetWidth*k}px auto`;l.style.backgroundPosition=`${91-x*k}px ${91-y*k}px`};
   s.addEventListener('pointermove',at);s.addEventListener('pointerdown',at);['pointerleave','pointercancel'].forEach(n=>s.addEventListener(n,()=>s.classList.remove('z')))});
 
+/* ayrıca səhifələrdə açılan sətirlər */
+document.querySelectorAll('.acc>li>.rr').forEach(b=>b.addEventListener('click',()=>{const on=b.parentElement.classList.toggle('on');b.setAttribute('aria-expanded',on)}));
+{const l=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(l&&l.matches('.acc>li')&&!l.classList.contains('on'))l.querySelector('.rr').click()}
 if(document.body.dataset.page)return; /* ayrıca səhifələrdə yalnız menyu və pəncərə işləyir */
 
 /* bloq siyahısı */

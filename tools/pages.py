@@ -1,18 +1,72 @@
-"""Ayrıca səhifələri (bütün tələbələr, bütün nəticələr) index.html və en/index.html-dən yaradır. en.py özü çağırır."""
-import re,pathlib
-R=pathlib.Path(__file__).resolve().parent.parent; S='https://oyu-inkubasiya.vercel.app'
-BK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>'
+"""Ayrıca səhifələri (tələbələr, nailiyyətlər, startaplar) index.html və en/index.html-dən yaradır. en.py özü çağırır.
+Nailiyyətlərin ətraflı məlumatı tools/results.py-dədir."""
+import re,sys,pathlib
+R=pathlib.Path(__file__).resolve().parent.parent; S='https://oyu-inkubasiya.vercel.app'; sys.path.insert(0,str(R/'tools'))
+from results import X
+svg=lambda p:f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{p}"/></svg>'
+BK=svg('M10 3 5 8l5 5'); PL='<i class="pm" aria-hidden="true"></i>'
 def sec(h,i): a=h.index(f'<section id="{i}"'); return h[a:h.index('</section>',a)]
-P=[('startaplar','startups',lambda h:re.search(r'<div class="stk kt">.*</article></div>',sec(h,'startaplar'),re.S)[0].replace('stk kt','stk'),
-    {'az':('Startaplarımız','Mərkəzin ətrafında böyüyən komandalar, qurduqları məhsullar və əlaqə məlumatları.'),'en':('Our startups','Teams growing around the center, their products and contact details.')}),
-   ('telebeler','students',lambda h:re.search(r'<ul class="st2">.*?</ul>',sec(h,'telebeler'),re.S)[0]+'\n'+re.search(r'<div class="cta">.*?</div>',sec(h,'telebeler'),re.S)[0],
-    {'az':('Uğurlu tələbələrimiz','Layihə və müsabiqələrdə uğur qazanmış tələbələrimiz.'),'en':('Our successful students','Students who have succeeded in projects and competitions.')}),
-   ('nailiyyetler','results',lambda h:re.search(r'<table.*?</table>',sec(h,'nailiyyetler'),re.S)[0].replace('nt kt','nt'),
-    {'az':('Tələbələrimizin nailiyyətləri','Hakaton, ideyaton və müsabiqələrdə qazanılan bütün nəticələr.'),'en':('Our students’ achievements','All results from hackathons, ideathons and competitions.')})]
+TX=lambda s:re.sub(r'<[^>]+>','',s).strip()
+SRC={'az':(R/'index.html').read_text(encoding='utf8'),'en':(R/'en/index.html').read_text(encoding='utf8')}
+bk=lambda L,home,i:f'<a class="bk" href="{home}#{i}">{BK}{"Ana səhifə" if L=="az" else "Home page"}</a>'
+
+# --- tələbələr: ilk 6 nəfər böyük portret, sonrakılar açılan siyahı ---
+def students(L,home,t,d):
+    h=SRC[L]; li=re.findall(r'<li class="so">(<button .*?</button>)</li>',sec(h,'telebeler'),re.S); cta=re.search(r'<div class="cta">.*?</div>',sec(h,'telebeler'),re.S)[0]
+    big='';small=''
+    for n,b in enumerate(li):
+        at=re.search(r'data-(?:post|who)="[^"]+"',b)[0]; im=re.search(r'<img [^>]+>',b)[0]; nm=re.search(r'<b>(.*?)</b>',b)[1]; ds=re.search(r'</b><span>(.*?)</span>',b,re.S)[1]
+        if n<6: big+=f'<li><button type="button" {at}>{im.replace(" loading=\"lazy\"","") if n<2 else im}<span class="nm"><b>{nm}</b><span>{ds}</span></span></button></li>'
+        else: small+=f'<li><button class="rr" type="button" aria-expanded="false">{im}<b>{nm}</b>{PL}</button><div class="fold"><div><p>{ds}</p><button class="b" type="button" {at}>{"Daha ətraflı" if L=="az" else "More details"}<img src="{re.search(chr(34)+"(/img/[^"+chr(34)+"]+)",im)[1]}" alt="" hidden></button></div></div></li>'
+    return f'<div class="w sub">{bk(L,home,"telebeler")}<h1>{t}</h1><p class="ld">{d}</p><ul class="bp">{big}</ul>'+(f'<ul class="acc sl">{small}</ul>' if small else '')+cta+'</div>'
+
+# --- nailiyyətlər: ən yeni nəticə yuxarıda, qalanları illər üzrə açılan sətirlər ---
+def rows(L):
+    o=[]
+    for m in re.findall(r'<tr\b.*?</tr>',re.search(r'<tbody>.*?</tbody>',sec(SRC[L],'nailiyyetler'),re.S)[0],re.S):
+        rs=re.search(r'<td class="rs">(.*?)</td>',m,re.S)[1]; p=re.search(r'data-post="([^"]+)"',m)
+        o.append(dict(dt=TX(re.search(r'<td class="dt">(.*?)</td>',m)[1]),ct=TX(re.search(r'<th scope="row">(.*?)</th>',m,re.S)[1]),r=TX(re.search(r'<b>(.*?)</b>',rs)[1]),s=TX((re.search(r'<span>(.*?)</span>',rs) or [0,''])[1]),nm=re.search(r'<td class="tm">(.*?)</td>',m,re.S)[1],p=p and p[1]))
+    return o
+def info(L,x,k):
+    p,f=x[L]; e=f'<p>{p}</p>'
+    if f: e+='<dl class="pp">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in f)+'</dl>'
+    if k: e+=f'<a class="b o" href="https://www.instagram.com/p/{k}/" target="_blank" rel="noopener">{"Instagram paylaşımı" if L=="az" else "Instagram post"}</a>'
+    if x.get('ln'): e+=f'<a class="b o" href="{x["ln"]}" target="_blank" rel="noopener">{"LinkedIn profili" if L=="az" else "LinkedIn profile"}</a>'
+    return e
+def results(L,home,t,d):
+    A=rows('az'); B=rows(L); out='';yr=None
+    key=lambda a:a['p'] or a['ct'].replace('&amp;','&')
+    f=B[0]; x=X[key(A[0])]
+    top=f'<section class="rt"><div class="w">{bk(L,home,"nailiyyetler")}<h1>{t}</h1><div class="rg"><div><p class="rd">{f["dt"]}</p><h2>{f["r"]}</h2><p class="rc">{f["ct"]}</p><p class="rn">{f["nm"]}</p>{info(L,x,f["p"])}</div><img src="/img/{x["im"]}.webp" width="1200" height="899" alt="{TX(f["nm"])}"></div></div></section>'
+    for a,b in list(zip(A,B))[1:]:
+        x=X.get(key(a)); assert x,('results.py-də məlumat yoxdur',key(a))
+        y=re.search(r'\d{4}',a['dt'])[0]
+        if y!=yr: out+=('</ul>' if yr else '')+f'<h2 class="yr">{y}</h2><ul class="acc rl">'; yr=y
+        n=re.match(r'\d+',b['r']); num=f'<span class="no{" n1" if n and n[0]=="1" else ""}"><b>{n[0]}</b><small>{b["r"][len(n[0]):]}</small></span>' if n else f'<span class="no">{svg("M4.5 11.5l7-7M5.5 4.5h6v6")}</span>'
+        note=b['s'] if n else (b['r']+(', '+b['s'] if b['s'] else ''))
+        img=f'<img src="/img/{x["im"]}.webp" alt="{TX(b["nm"])}, {b["ct"]}" loading="lazy">' if x.get('im') else ''
+        mon=b['dt'].replace(y,'').strip()
+        out+=f'<li><button class="rr" type="button" aria-expanded="false">{num}<span class="ti"><b>{b["ct"]}</b><span>{b["nm"]}</span></span><span class="nt2">{note}</span><span class="mo">{mon}</span>{PL}</button><div class="fold"><div><div class="fg{"" if img else " fx1"}">{img}<div>{info(L,x,a["p"])}</div></div></div></div></li>'
+    return top+f'<div class="w rb">{out}</ul></div>'
+
+# --- startaplar: açılan sətirlər ---
+TAG={'c-lu':('Tədbir keçirən icmalar üçün platforma','Platform for communities that run events'),'c-ss':('Dənizdə neft sızmasının aşkarlanması','Oil spill detection at sea'),'c-op':('Könüllülük və mübadilə proqramları','Volunteering and exchange programs'),'c-cy':('Kibertəhlükəsizlik üzrə praktiki təlim','Hands-on cybersecurity training')}
+def startups(L,home,t,d):
+    out=''
+    for i,(c,b) in enumerate(re.findall(r'<article class="sp (c-\w+)">(.*?)</article>',sec(SRC[L],'startaplar'),re.S)):
+        tx=re.search(r'<div class="tx">(.*)</div><div class="shot"',b,re.S)[1]; shot=b[b.index('<div class="shot"'):]
+        lg=re.search(r'<img class="lgo[^>]*>',tx)[0]; nm=TX(re.search(r'<h3.*?</h3>',tx)[0]); rest=tx.replace(lg,'').replace(re.search(r'<h3.*?</h3>',tx)[0],'')
+        lg=re.sub(r'class="[^"]*"','',lg); tag=TAG[c][L=='en']; on=i==0
+        out+=f'<li class="{c}{" on" if on else ""}" id="{nm.lower()}"><button class="rr" type="button" aria-expanded="{str(on).lower()}"><span class="tl {c}">{lg}</span><b>{nm}</b><span class="tg2">{tag}</span>{PL}</button><div class="fold"><div><span class="gn" aria-hidden="true">{nm}</span><div class="sg2"><div class="tx">{rest}</div>{shot}</div></div></div></li>'
+    return f'<div class="w sub">{bk(L,home,"startaplar")}<h1>{t}</h1><p class="ld">{d}</p><ul class="acc rs">{out}</ul></div>'
+
+P=[('startaplar','startups',startups,{'az':('Startaplarımız','Mərkəzin ətrafında böyüyən komandalar, qurduqları məhsullar və əlaqə məlumatları.'),'en':('Our startups','Teams growing around the center, their products and contact details.')}),
+   ('telebeler','students',students,{'az':('Uğurlu tələbələrimiz','Layihə və müsabiqələrdə uğur qazanmış tələbələrimiz.'),'en':('Our successful students','Students who have succeeded in projects and competitions.')}),
+   ('nailiyyetler','results',results,{'az':('Tələbələrimizin nailiyyətləri','Hakaton, ideyaton və müsabiqələrdə qazanılan bütün nəticələr.'),'en':('Our students’ achievements','All results from hackathons, ideathons and competitions.')})]
 for az,en,body,T in P:
-    for L,src,home,url,other in (('az','index.html','/',f'/{az}',f'/en/{en}'),('en','en/index.html','/en',f'/en/{en}',f'/{az}')):
-        h=(R/src).read_text(encoding='utf8'); t,d=T[L]; site=re.search(r'<title>(.*?)</title>',h)[1]
-        main=f'<main id="top" class="w sub"><a class="bk" href="{home}#{az}">{BK}{"Ana səhifə" if L=="az" else "Home page"}</a><h1>{t}</h1><p class="ld">{d}</p>\n{body(h)}\n</main>'
+    for L,home,url,other in (('az','/',f'/{az}',f'/en/{en}'),('en','/en',f'/en/{en}',f'/{az}')):
+        h=SRC[L]; t,d=T[L]; site=re.search(r'<title>(.*?)</title>',h)[1]
+        main=f'<main id="top" class="pg-{en}">{body(L,home,t,d)}\n</main>'
         h=re.sub(r'<main id="top">.*?</main>',lambda m:main,h,flags=re.S)
         h=re.sub(r'href="#(?!top)([^"]+)"',rf'href="{home}#\1"',h).replace('<a class="logo" href="#top">',f'<a class="logo" href="{home}">').replace('<header id="hd" class="dk">','<header id="hd">').replace('<body>',f'<body data-page="{az}">')
         h=re.sub(r'<title>.*?</title>',f'<title>{t} | {site}</title>',h); h=re.sub(r'(<meta property="og:title" content=")[^"]*',rf'\g<1>{t}',h); h=re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*',rf'\g<1>{d}',h)
