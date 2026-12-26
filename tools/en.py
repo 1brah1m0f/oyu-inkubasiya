@@ -42,7 +42,7 @@ T={
 '2025-ci ildə Bakıda qurulmuş müstəqil oyun studiyası. Oyun dizaynı, qrafika, proqramlaşdırma və səs üzərində komanda özü işləyir.':'An independent game studio founded in Baku in 2025. The team does its own game design, art, programming and sound.',
 'Təsisçi':'Founder','Parkur oyunu, GameJam+ 2026 layihəsi':'Parkour game, a GameJam+ 2026 project','Səs əsaslı tapmaca, yarış qalibi':'Sound-based puzzle, competition winner','Fantaziya janrında döyüş oyunu':'Fantasy combat game','18 fərqli sonluğu olan oyun':'Game with 18 different endings',
 'Görüntülər: devora-games.github.io (© DevOra Game Studio), MegaMorph Games.':'Screenshots: devora-games.github.io (© DevOra Game Studio), MegaMorph Games.',
-'Uğurlu tələbələrimiz':'Our successful students','Hekayəni oxumaq üçün şəklə toxunun.':'Select a photo to read the story.',
+'Uğurlu tələbələrimiz':'Our successful students','Kartları yana çəkin, ortadakına basıb hekayəsini oxuyun.':'Drag the cards sideways and select the middle one to read the story.','Hekayəsini oxuyun':'Read the story','Əvvəlki tələbə':'Previous student','Növbəti tələbə':'Next student',
 'Şıxı İbrahimov NETTY 2026 mükafatı ilə':'Şıxı İbrahimov with the NETTY 2026 award',
 'SeaSentry startapının qurucusu, NETTY 2026 qalibi. AWS Student Builder Group OYU-ya rəhbərlik edir.':'Founder of the startup SeaSentry, a NETTY 2026 winner. Leads the AWS Student Builder Group at OYU.',
 'Replit-in Azərbaycandakı icma səfiri, Replit Baku icmasının rəhbəri.':'Replit’s community ambassador in Azerbaijan and head of the Replit Baku community.',

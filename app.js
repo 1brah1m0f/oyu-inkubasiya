@@ -76,8 +76,8 @@ Nəticələri:
 const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
   $('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});
   $('db').lang=document.documentElement.lang;$('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};
-document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');from=b;im.style.viewTransitionName='post';
-  vt(()=>{im.style.viewTransitionName='';fillWho(WHO[b.dataset.who],im);dlg.showModal();document.documentElement.style.overflow='hidden';$('dm').firstChild.style.viewTransitionName='post'},()=>{const d=$('dm').querySelector('img');if(d)d.style.viewTransitionName=''})}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;const im=b.querySelector('img');from=b;im.style.viewTransitionName='post';
+  vt(()=>{im.style.viewTransitionName='';fillWho(WHO[b.dataset.who],im);dlg.showModal();document.documentElement.style.overflow='hidden';$('dm').firstChild.style.viewTransitionName='post'},()=>{const d=$('dm').querySelector('img');if(d)d.style.viewTransitionName=''})});
 const vt=(f,done)=>{if(!document.startViewTransition||calm){f();done?.();return}const t=document.startViewTransition(f);t.finished.finally(()=>done?.())};
 const open=(i,el)=>{const im=el?.querySelector('img');from=el||null;if(im)im.style.viewTransitionName='post';
   vt(()=>{if(im)im.style.viewTransitionName='';fill(i);dlg.showModal();document.documentElement.style.overflow='hidden';const d=$('dm').querySelector('img');if(im)d.style.viewTransitionName='post'},()=>{const d=$('dm').querySelector('img');if(d)d.style.viewTransitionName=''});
@@ -107,6 +107,25 @@ $('more').addEventListener('click',()=>{shown+=page;draw(true)});draw();
 /* başlıq: tədbir fotoları zolaqla və ya yana çəkməklə dəyişir */
 {const im=[...$('hp').children],bt=[...$('hb').children],hr=$('hero');let k=0,x=null;const set=i=>{k=(i+im.length)%im.length;im.forEach((m,j)=>{m.classList.toggle('on',j===k);j===k?m.removeAttribute('aria-hidden'):m.setAttribute('aria-hidden','true')});bt.forEach((b,j)=>b.setAttribute('aria-pressed',j===k))};
 bt.forEach((b,i)=>b.addEventListener('click',()=>set(i)));hr.addEventListener('pointerdown',e=>x=e.pointerType==='mouse'?null:e.clientX);hr.addEventListener('pointerup',e=>{if(x!==null&&Math.abs(e.clientX-x)>45)set(k+(e.clientX<x?1:-1));x=null});hr.addEventListener('pointercancel',()=>x=null)}
+
+/* uğurlu tələbələr: kartlar qövs üzrə fırlanır (sürüşdürmə, oxlar, klaviatura) */
+{const arc=$('arc'),ul=arc.firstElementChild,base=[...ul.children],n=base.length,mod=(v,m)=>((v%m)+m)%m;
+if(n>2){const all=[...base];while(all.length<9)base.forEach(l=>{const c=l.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('button').tabIndex=-1;ul.append(c);all.push(c)});
+const M=all.length;let W,w,pos=0,to=0,raf=0,fan=calm?1:.12,open=calm,hold=null,moved=false,now=-1,pass=false;
+all.forEach(l=>l.querySelector('img').draggable=false);arc.classList.add('on');$('fi').hidden=false;
+const say=i=>{now=i;const b=base[i].querySelector('button'),t=$('fnm');t.innerHTML='<b></b><span></span>';t.firstChild.textContent=b.querySelector('b').textContent;t.lastChild.textContent=b.querySelector('.pic~span').textContent;t.lastChild.className=t.firstChild.className='ch'};
+const draw=()=>{const R=w*4.6,st=2*Math.asin(.94/9.2)*fan;all.forEach((l,i)=>{const d=mod(i-pos+M/2,M)-M/2,k=Math.abs(d),al=d*st,vis=Math.max(0,Math.min(1,((n<8?2.95:4.2)-k)/.35));l.style.transform=`translate3d(${R*Math.sin(al)}px,${R*(1-Math.cos(al))}px,0) rotate(${al}rad)`;l.style.zIndex=50-Math.round(k*8);l.style.opacity=vis;l.style.visibility=vis?'visible':'hidden';l.classList.toggle('mid',k<.5)});const c=mod(Math.round(pos),n);if(c!==now)say(c)};
+const run=()=>{raf=0;if(!hold)pos+=(to-pos)*.13;if(open&&fan<1)fan=Math.min(1,fan+(1.004-fan)*.075);if(Math.abs(to-pos)<.0015&&!hold)pos=to;draw();if(hold||pos!==to||(open&&fan<1))raf=requestAnimationFrame(run)},go=()=>{if(calm&&!hold)pos=to;raf||=requestAnimationFrame(run)};
+const turn=d=>{to=Math.round(to)+d;go()},size=()=>{W=arc.clientWidth;w=W<700?Math.min(300,W*.62):Math.max(240,Math.min(400,W*.225));arc.style.setProperty('--cw',w+'px');$('telebeler').style.setProperty('--cw',w+'px');draw()};
+new ResizeObserver(size).observe(arc);size();
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){open=true;go();o.disconnect()}},{threshold:.35}).observe(arc);
+arc.addEventListener('pointerdown',e=>{if(e.button)return;hold={x:e.clientX,s:e.clientX,v:0,t:e.timeStamp};moved=false});
+addEventListener('pointermove',e=>{if(!hold)return;const dx=e.clientX-hold.x,dt=Math.max(1,e.timeStamp-hold.t);if(!moved&&Math.abs(e.clientX-hold.s)<6)return;if(!moved){moved=true;arc.classList.add('dr')}hold.x=e.clientX;hold.t=e.timeStamp;hold.v=hold.v*.6+dx/dt*.4;pos-=dx/(w*.94);to=pos;go()});
+const drop=e=>{if(!hold)return;const v=e.timeStamp-hold.t>90?0:hold.v;hold=null;arc.classList.remove('dr');if(moved){const g=Math.round(pos-v*230/w);to=Math.abs(v)>.25?(v<0?Math.max(Math.ceil(pos),g):Math.min(Math.floor(pos),g)):Math.round(pos);go();setTimeout(()=>moved=false,0)}};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+arc.addEventListener('click',e=>{if(pass)return;const l=e.target.closest('li');if(!l)return;const d=Math.round(mod(all.indexOf(l)-to+M/2,M)-M/2);if(moved||d){e.stopPropagation();e.preventDefault();if(!moved)turn(d)}},true);
+arc.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const d=Math.round(mod(all.indexOf(e.target.closest('li'))-to+M/2,M)-M/2);if(d)turn(d)});
+$('telebeler').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)});
+$('fp').addEventListener('click',()=>turn(-1));$('fn').addEventListener('click',()=>turn(1));$('fo').addEventListener('click',()=>{pass=true;all[mod(Math.round(to),M)].querySelector('button').click();pass=false})}}
 
 /* proqramlar */
 const pl=[...$('pr').children],pi=[...$('stage').children];
