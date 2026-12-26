@@ -123,7 +123,7 @@ document.querySelectorAll('.shot').forEach(s=>{const l=s.querySelector('.lens'),
 if(document.body.dataset.page)return; /* ayrıca səhifələrdə yalnız menyu və pəncərə işləyir */
 
 /* bloq siyahısı */
-const G=[['',L.all],['h',L.h],['t',L.t],['u',L.u],['x',L.x]];let g='',shown=12,hits=[];const page=12;
+const G=[['',L.all],['h',L.h],['t',L.t],['u',L.u],['x',L.x]];const page=innerWidth<680?6:12;let g='',shown=page,hits=[];
 $('chips').innerHTML=G.map(([k,n])=>`<button type="button" data-g="${k}" aria-pressed="${k===''}">${n} <span>${k?POSTS.filter(p=>p.g===k).length:POSTS.length}</span></button>`).join('');
 const card=(p,n)=>`<li class="new" style="--n:${n}"><a class="pic${p.w?'':' no'}" href="${ig(p)}" target="_blank" rel="noopener" aria-label="${L.openT}${esc(p.t)}"><img src="${src(p)}" alt="" loading="lazy"${p.w?` width="${p.w}" height="${p.h}"`:''}><i>${IG}</i></a><button type="button" data-post="${p.c}"><b>${esc(p.t)}</b><time>${p.d}</time></button></li>`;
 const low=t=>t.toLocaleLowerCase(EN?'en':'az');
