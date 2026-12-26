@@ -26,7 +26,7 @@ T={
 'GameDev Bootcamp qalibləri çeklərlə səhnədə':'GameDev Bootcamp winners on stage with their cheques',
 'CyberAI Hackathon qalibi ZeroTrace komandası səhnədə':'ZeroTrace, winners of the CyberAI Hackathon, on stage',
 'Süni intellektlə məhsul qurmaq workshopu':'Workshop on building a product with AI',
-'Startaplarımız':'Our startups','Mərkəzin ətrafında böyüyən dörd komanda və qurduqları məhsullar.':'Four teams growing around the center, and the products they have built.',
+'Startaplarımız':'Our startups','Mərkəzin ətrafında böyüyən komandalar və qurduqları məhsullar.':'Teams growing around the center, and the products they have built.','Bütün startapları görün':'See all startups',
 'Tədbir keçirən icmalar üçün platforma. Tədbir səhifəsi, bilet, girişdə qeydiyyat və üzvlərlə ünsiyyət bir yerdədir.':'A platform for communities that run events. Event pages, tickets, check-in and contact with members are all in one place.',
 'Mərkəzin tədbirləri də burada keçir':'The center runs its own events on it','Bizim səhifə':'Our page','Komanda ilə əlaqə':'Contact the team','E-poçt':'Email',
 'luhive.com saytının əsas səhifəsi':'Home page of luhive.com',
@@ -111,7 +111,7 @@ for p in parts:
     elif p.startswith('<'):
         out.append(re.sub(r'(\b(?:alt|aria-label|placeholder|content)=")([^"]+)(")',lambda m:m[1]+tr(m[2])+m[3],p))
     else: out.append(p if '\x01' in p or '\x02' in p else tr(p))
-h=''.join(out).replace('href="/telebeler"','href="/en/students"').replace('href="/nailiyyetler"','href="/en/results"').replace('\x01',H1).replace('\x02',LG)
+h=''.join(out).replace('href="/telebeler"','href="/en/students"').replace('href="/nailiyyetler"','href="/en/results"').replace('href="/startaplar"','href="/en/startups"').replace('\x01',H1).replace('\x02',LG)
 if miss: sys.exit('Tərcüməsi yoxdur:\n'+'\n'.join(dict.fromkeys(miss)))
 (R/'en').mkdir(exist_ok=True); (R/'en/index.html').write_text(h,encoding='utf8'); print('en/index.html hazırdır')
 import runpy; runpy.run_path(str(R/'tools/pages.py'))

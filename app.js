@@ -115,6 +115,11 @@ dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});dlg.addEventListen
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b){list=POSTS.map((_,i)=>i);const c=b.closest('#posts li');if(c)list=hits;open(by(b.dataset.post),c||b)}});
 
+/* ekranda böyüdücü */
+document.querySelectorAll('.shot').forEach(s=>{const l=s.querySelector('.lens'),im=s.querySelector('img');l.style.backgroundImage=`url(${s.dataset.src})`;
+  const at=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=1.9;if(x<0||y<0||x>r.width||y>r.height){s.classList.remove('z');return}s.classList.add('z');l.style.translate=`${x}px ${y}px`;l.style.backgroundSize=`${im.offsetWidth*k}px auto`;l.style.backgroundPosition=`${91-x*k}px ${91-y*k}px`};
+  s.addEventListener('pointermove',at);s.addEventListener('pointerdown',at);['pointerleave','pointercancel'].forEach(n=>s.addEventListener(n,()=>s.classList.remove('z')))});
+
 if(document.body.dataset.page)return; /* ayrıca səhifələrdə yalnız menyu və pəncərə işləyir */
 
 /* bloq siyahısı */
@@ -166,11 +171,6 @@ dlg.addEventListener('close',()=>{wait=performance.now()+1500;go()});}}
 /* proqramlar */
 const pl=[...$('pr').children],pi=[...$('stage').children];
 pl.forEach((l,i)=>l.querySelector('button').addEventListener('click',()=>{const on=l.classList.contains('on');pl.forEach((x,j)=>{const y=j===i&&!on;x.classList.toggle('on',y);x.querySelector('button').setAttribute('aria-expanded',y)});if(on||pi[i].classList.contains('on'))return;pi.forEach(m=>{m.classList.toggle('was',m.classList.contains('on'));m.classList.remove('on')});pi[i].offsetWidth;pi[i].classList.add('on')}));
-
-/* ekranda böyüdücü */
-document.querySelectorAll('.shot').forEach(s=>{const l=s.querySelector('.lens'),im=s.querySelector('img');l.style.backgroundImage=`url(${s.dataset.src})`;
-  const at=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=1.9;if(x<0||y<0||x>r.width||y>r.height){s.classList.remove('z');return}s.classList.add('z');l.style.translate=`${x}px ${y}px`;l.style.backgroundSize=`${im.offsetWidth*k}px auto`;l.style.backgroundPosition=`${91-x*k}px ${91-y*k}px`};
-  s.addEventListener('pointermove',at);s.addEventListener('pointerdown',at);['pointerleave','pointercancel'].forEach(n=>s.addEventListener(n,()=>s.classList.remove('z')))});
 
 /* oyun studiyaları: layihə seçiləndə şəkli göstərilir */
 document.querySelectorAll('.gs').forEach(s=>{const li=[...s.querySelectorAll('.gl li')],im=[...s.querySelector('.gp').children];
