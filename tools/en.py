@@ -66,7 +66,7 @@ T={
 'SeaSentry NETTY mükafatı ilə':'SeaSentry with the NETTY award','Startapımız ölkə mükafatı aldı':'Our startup won a national award','SeaSentry NETTY 2026-da ilin süni intellekt həlli seçildi.':'SeaSentry was named AI Solution of the Year at NETTY 2026.',
 '-dan çox':'+','təlim, seminar və görüş bu yol boyu keçirdik.':'training sessions, seminars and meetings held along the way.',
 'Tədbirlərimizin tərəfdaş və sponsorları':'Partners and sponsors of our events','İnnovasiya və Rəqəmsal İnkişaf Agentliyi':'Innovation and Digital Development Agency','Azərbaycan Kibertəhlükəsizlik Təşkilatları Assosiasiyası':'Association of Cybersecurity Organizations of Azerbaijan',
-'@oyu.incubation Instagram səhifəsindəki bütün paylaşımlar. Şəkil paylaşımı Instagram-da, başlıq isə tam mətnini burada açır.':'All posts from our Instagram page, @oyu.incubation. The photo opens the post on Instagram, and the title opens its full text here.',
+'Mərkəzdən xəbərlər və tədbir paylaşımları.':'News and event posts from the center.',
 'Bölmələr':'Sections','Bloqda axtarış':'Search the blog','Daha çox paylaşım':'Show more',
 'Mərkəz ideyası olan tələbəni mentor, komanda və tərəfdaşla bir araya gətirir. Hakaton və bootcamp təşkil edir, erkən mərhələdə olan layihələrə məsləhət veririk.':'The center brings students with ideas together with mentors, teammates and partners. We organise hackathons and bootcamps and advise early-stage projects.',
 'Mərkəzin rəhbəri':'Head of the center','Menecer':'Manager','Mərkəzin açılışı':'Opened','Mərkəzdə, loqonun qarşısında tələbələrin birgə şəkli':'Group photo of students at the center, in front of its logo',
