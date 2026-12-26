@@ -156,3 +156,4 @@ footer li a,footer nav a:not(.b){display:inline-block;padding:6px 0;color:#d3e1f
 .fb{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-end;margin-top:clamp(40px,5vw,72px)}.fb .b.o{background:#0b2a57;color:#fff;border-color:#7f9ac2}.fb .b.o:hover{border-color:#fff}
 @media(max-width:900px){footer .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fm{grid-column:1/-1}}
 @media(max-width:620px){footer .w{grid-template-columns:minmax(0,1fr);gap:36px}.fb{justify-content:flex-start}}
+.nmr{margin-top:26px}.nt tr.new{animation:pop .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*35ms)}
