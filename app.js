@@ -37,11 +37,11 @@ Events he took part in during 2026:
 • GəncVİZYON Ideathon: finalist
 • Odlar Yurdu GameDev Bootcamp: participant
 • Replit AI & Dev Hackathon Baku: participant`},
-kenan:{t:'Kənan Əhmədov',s:'Information technology, 3rd year',p:'DQpeuSgCFrE',l:'ICPC result',b:`Kənan is a full stack developer who works with TypeScript, React and Node.js.
+kenan:{t:'Kənan Əhmədov',s:'Full stack developer. Information technology, 3rd year',p:'DQpeuSgCFrE',l:'ICPC result',b:`Kənan works with TypeScript, React and Node.js.
 
 His latest project is Sərfəli Səbət, a service that compares prices in Azerbaijani supermarkets and works out the total cost of a basket.
 
-He completed the front-end course at Div Academy with a first-degree diploma, and finished the back-end course in December 2026.
+He completed the Full Stack Web Development program at Div Academy in December 2026. He holds a first-degree diploma in front-end development.
 
 He founded the game studio HamsterGang, which was accepted into the Gamepons Compass IV incubation program. The studio has released the games Donertective and After Zero.
 
@@ -60,11 +60,11 @@ Qrup yoldaşları ilə birlikdə qurduğu DevOra oyun studiyasının art direkto
 • GəncVİZYON ideyatonu: finalist
 • Odlar Yurdu GameDev Bootcamp: iştirakçı
 • Replit AI & Dev Hackathon Baku: iştirakçı`},
-kenan:{t:'Kənan Əhmədov',s:'İnformasiya texnologiyaları, 3-cü kurs',p:'DQpeuSgCFrE',l:'ICPC nəticəsi',b:`Full stack proqramçıdır, TypeScript, React və Node.js ilə işləyir.
+kenan:{t:'Kənan Əhmədov',s:'Full stack proqramçı. İnformasiya texnologiyaları, 3-cü kurs',p:'DQpeuSgCFrE',l:'ICPC nəticəsi',b:`TypeScript, React və Node.js ilə işləyir.
 
 Son layihəsi Sərfəli Səbətdir: Azərbaycan supermarketlərində qiymətləri müqayisə edən və səbətin ümumi məbləğini hesablayan xidmət.
 
-Div Academy-nin frontend kursunu I dərəcəli diplomla, backend kursunu isə 2026-cı ilin dekabrında bitirib.
+Div Academy-nin Full Stack Web Development proqramını 2026-cı ilin dekabrında bitirib. Frontend üzrə I dərəcəli diplomu var.
 
 HamsterGang oyun studiyasının təsisçisidir. Studiya Gamepons Compass IV inkubasiya proqramına qəbul olunub, Donertective və After Zero oyunlarını buraxıb.
 
