@@ -88,7 +88,7 @@ dialog .hd button{width:44px;height:44px;border-radius:50%;border:1px solid #c3c
 /* startaplar */
 .ld{margin-top:12px;max-width:36em}.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}.sh p{max-width:31em}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .stk{margin-top:44px}.an{display:block;scroll-margin-top:96px}.sp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:520px;border-radius:24px;overflow:hidden;margin-bottom:28px}
-@media(min-width:901px) and (min-height:700px){.sp{position:sticky;top:94px}.sp:nth-of-type(2){top:110px}.sp:nth-of-type(3){top:126px}}
+@media(min-width:901px) and (min-height:700px){.sp{position:sticky;top:94px}.sp:nth-of-type(2){top:110px}.sp:nth-of-type(3){top:126px}.sp:nth-of-type(4){top:142px}}
 .sp .tx{padding:clamp(26px,3.6vw,52px);display:flex;flex-direction:column;align-items:flex-start;gap:14px}.sp h3{font-size:clamp(36px,4.4vw,54px);line-height:1;letter-spacing:-.03em}.sp p{font-size:18px;max-width:27em}.sp .win{font-weight:600}
 .lgo{display:block;height:auto;width:min(78%,330px);margin-bottom:12px}.lgo.sq{width:clamp(96px,10vw,132px);border-radius:24px;margin:0 0 6px}
 .ct{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;width:100%}.ct span{width:100%;font-size:15px;opacity:.8}.ct a{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px;padding-block:9px}
@@ -151,7 +151,7 @@ footer li a,footer nav a:not(.b){display:inline-block;padding:6px 0;color:#d3e1f
 .fb{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-end;margin-top:-8px}.fb .b.o{background:#0b2a57;color:#fff;border-color:#7f9ac2}.fb .b.o:hover{border-color:#fff}
 @media(max-width:900px){.hero{height:auto}.hp{position:relative;inset:auto;width:100%;aspect-ratio:3/2;margin-bottom:-14px}.hp::after{background:linear-gradient(#0b2a5700 72%,var(--deep) 99%)}.hero .top{gap:14px}footer .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fm{grid-column:1/-1}}
 @media(max-width:620px){footer .w{grid-template-columns:minmax(0,1fr);gap:36px}.fb{justify-content:flex-start}}
-.nmr{margin-top:26px}.nt tr.new{animation:pop .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*35ms)}
+.nmr{margin-top:26px}
 @media(max-width:620px){.hb{grid-template-columns:repeat(4,1fr);gap:0 8px;padding-bottom:36px;position:relative}.hb button{height:36px;padding:0;position:static}.hb button::before{position:static;display:block;margin-top:14px}.hb b,.hb span{position:absolute;bottom:0;opacity:0;transition:opacity .25s}.hb b{left:0}.hb span{right:0}.hb [aria-pressed=true] b,.hb [aria-pressed=true] span{opacity:1}}
 @media(min-width:1501px){.hp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--deep),#0b2a5700 11%,#0b2a5700 89%,var(--deep))}}
 /* uğurlu tələbələr: qövs üzrə düzülən kartlar */
@@ -160,6 +160,12 @@ footer li a,footer nav a:not(.b){display:inline-block;padding:6px 0;color:#d3e1f
 .arc.on li{position:absolute;left:50%;top:0;width:var(--cw);height:calc(var(--cw)*1.2);margin-left:calc(var(--cw)/-2);will-change:transform}.arc.on .st2 button{height:100%;cursor:inherit;border-radius:22px;box-shadow:0 16px 34px -18px #10253c8c}.arc.on:not(.dr) li button{cursor:pointer}
 .arc.on .st2 .pic{height:100%;aspect-ratio:auto;margin:0;border-radius:22px}.arc.on .st2 img{pointer-events:none;object-position:50% 50%}.arc.on .st2 button:hover img{transform:none}.arc.on .st2 button>b,.arc.on .st2 button>.pic~span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fi{display:grid;justify-items:center;text-align:center;position:relative;z-index:2}.fi p{min-height:clamp(6em,calc(9em - 2vw),7.2em);max-width:31em}.fi b{display:block;font-weight:600;font-size:clamp(25px,2.5vw,32px);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}.fi p>span{display:block}.fi .ch{animation:fi .32s cubic-bezier(.22,1,.36,1)}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
-.fa{display:flex;align-items:center;gap:12px;margin-top:10px}.fb2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}.fgr{margin-top:48px}.fgr li{animation:pop .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*40ms)}.fgr li button>span:last-child{display:block}.ar{width:50px;height:50px;flex:none;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #10253c1f;transition:transform .15s,background .2s}.ar:hover{background:var(--sky)}.ar:active{transform:scale(.95)}.ar svg{width:16px}
+.fa{display:flex;align-items:center;gap:12px;margin-top:10px}.fb2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}.ar{width:50px;height:50px;flex:none;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #10253c1f;transition:transform .15s,background .2s}.ar:hover{background:var(--sky)}.ar:active{transform:scale(.95)}.ar svg{width:16px}
 .fan h2,.fan .ld{text-align:center;margin-inline:auto}.fan .cta{justify-content:center;text-align:center}#telebeler .cta{margin-top:52px}
 @media(max-width:420px){.fb2 .b{padding:0 15px}}
+.c-cy{background:#0a0f16;color:#b4c0cc}.c-cy h3,.c-cy .win,.c-cy .ct a{color:#fff}.c-cy .lgo{width:min(52%,190px);margin-bottom:4px}.c-cy .b{background:#00bc7d;border-color:#00bc7d;color:#04130d}.c-cy .b:hover{background:#19d396}.c-cy .shot{border:1px solid #26313e}
+/* ayrıca səhifələr */
+#nt.kt tbody tr:nth-child(n+6){display:none}
+.sub{padding-block:clamp(34px,4.5vw,60px) clamp(64px,8vw,110px)}.sub h1{font-size:clamp(34px,4.2vw,54px);margin-top:10px}.bk{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--navy);font-weight:600;text-decoration:none}.bk:hover{text-decoration:underline;text-underline-offset:4px}.bk svg{width:14px}
+.sub .st2{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px}.sub .st2 b{font-size:23px}.sub .st2 button{font-size:17px}.sub .cta{margin-top:56px}
+@media(max-width:900px){.sub .st2{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}.sub .st2 b{font-size:19px}.sub .st2 button{font-size:16px}}

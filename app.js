@@ -1,9 +1,9 @@
-{
+(()=>{
 const $=i=>document.getElementById(i);
 /* dil: /en səhifəsində mətnlər ingiliscədir */
 const EN=document.documentElement.lang==='en';
-const L=EN?{menu:'Menu',close:'Close',vid:'Watch the video',pics:'See all photos',open:'Open on Instagram',openT:'Open on Instagram: ',openP:'Open the post on Instagram',nobody:'This post has no text.',orig:'The original text is in Azerbaijani.',all:'All',h:'Hackathons',t:'Training',u:'Student success',x:'News',none:q=>`No posts found for “${q}”. Try another word or section.`,cnt:(a,b)=>`${a} of ${b} posts`,frame:'Instagram post',allR:n=>`Show all ${n} results`,few:'Show fewer',allS:'See all students',less:'Hide the list',stop:'Pause the cards',play:'Move the cards'}
-:{menu:'Menyu',close:'Bağlayın',vid:'Videoya baxın',pics:'Bütün şəkillərə baxın',open:'Instagram-da açın',openT:'Instagram-da açın: ',openP:'Paylaşımı Instagram-da açın',nobody:'Bu paylaşımın mətni yoxdur.',all:'Hamısı',h:'Hakatonlar',t:'Təlimlər',u:'Tələbə uğurları',x:'Xəbərlər',none:q=>`“${q}” üzrə paylaşım tapılmadı. Başqa söz yazın və ya bölməni dəyişin.`,cnt:(a,b)=>`${a} / ${b} paylaşım`,frame:'Instagram paylaşımı',allR:n=>`Bütün nəticələri göstərin (${n})`,few:'Siyahını yığın',allS:'Bütün tələbələri görün',less:'Siyahını yığın',stop:'Kartların hərəkətini dayandırın',play:'Kartları hərəkətə gətirin'};
+const L=EN?{menu:'Menu',close:'Close',vid:'Watch the video',pics:'See all photos',open:'Open on Instagram',openT:'Open on Instagram: ',openP:'Open the post on Instagram',nobody:'This post has no text.',orig:'The original text is in Azerbaijani.',all:'All',h:'Hackathons',t:'Training',u:'Student success',x:'News',none:q=>`No posts found for “${q}”. Try another word or section.`,cnt:(a,b)=>`${a} of ${b} posts`,frame:'Instagram post',stop:'Pause the cards',play:'Move the cards'}
+:{menu:'Menyu',close:'Bağlayın',vid:'Videoya baxın',pics:'Bütün şəkillərə baxın',open:'Instagram-da açın',openT:'Instagram-da açın: ',openP:'Paylaşımı Instagram-da açın',nobody:'Bu paylaşımın mətni yoxdur.',all:'Hamısı',h:'Hakatonlar',t:'Təlimlər',u:'Tələbə uğurları',x:'Xəbərlər',none:q=>`“${q}” üzrə paylaşım tapılmadı. Başqa söz yazın və ya bölməni dəyişin.`,cnt:(a,b)=>`${a} / ${b} paylaşım`,frame:'Instagram paylaşımı',stop:'Kartların hərəkətini dayandırın',play:'Kartları hərəkətə gətirin'};
 if(EN){const M={yanvar:'January',fevral:'February',mart:'March',aprel:'April',may:'May',iyun:'June',iyul:'July',avqust:'August',sentyabr:'September',oktyabr:'October',noyabr:'November',dekabr:'December'},BY={'Odlar Yurdu Universiteti (Tələbə Elmi Cəmiyyəti)':'Odlar Yurdu University (Student Scientific Society)','Odlar Yurdu Universiteti':'Odlar Yurdu University','İnnovasiyalar Mərkəzi':'Innovation Center','OYU Tələbə Həmkarlar İttifaqı Komitəsi':'OYU Student Trade Union Committee','OYU İnkubasiya Mərkəzi':'OYU Incubation Center','OYU THİK İT Klubu':'OYU THİK IT Club','Odlar Yurdu Universiteti (Magistratura)':'Odlar Yurdu University (Master’s)'};
   window.POSTS.forEach(p=>{const e=window.POSTS_EN[p.c];p.t=e.t;p.d=p.d.replace(/[a-z]+/,m=>M[m]||m);p.by=BY[p.by]||p.by;if(e.b)p.b=e.b;else p.o=p.b?1:0})}
 const menu=on=>{$('hd').classList.toggle('on',on);$('mb').setAttribute('aria-expanded',on);$('mb').textContent=on?L.close:L.menu};
@@ -49,7 +49,19 @@ Results:
 • ICPC Azerbaijan: qualified for the regional round in 2024, 2025 and 2026
 • FireLand Hackathon: 5th place
 • Gameponsjam Vol. 5: 5th place
-• OYU GameDev Bootcamp: 8th place`}}:{amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
+• OYU GameDev Bootcamp: 8th place`},
+abdulla:{t:'Abdulla Abdullazadə',s:'Cybersecurity and software engineering',u:'https://www.linkedin.com/in/abdullaxows/',l:'LinkedIn profile',b:`Abdulla is the founder of CanYouHack, a CTF platform where people learn cybersecurity by solving practical challenges. The international NovruzCTF 2026 competition was held on it.
+
+He has been a DevSecOps intern at Expressbank since October 2026. Before that he worked as a software engineer at Neurotime.
+
+Results:
+• JOSEPHCUP 2025, Azerbaijan VEX V5 robotics championship: 3rd place in robot skills
+• SAF 2024, CubeSAT: 2nd place, as a team mentor
+• SAF 2024, VEX V5: Amaze Award
+• SAF 2023: Attractive Team award
+• National Subject Olympiad, informatics: finalist
+• İDDA CUP: finalist
+• International Cyber Security Olympiad (NUS, Singapore): participant`}}:{amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
 
 Qrup yoldaşları ilə birlikdə qurduğu DevOra oyun studiyasının art direktorudur. Komanda hazırda SOCCER PACKS adlı futbol kart oyununu hazırlayır.
 
@@ -72,9 +84,21 @@ Nəticələri:
 • ICPC Azerbaijan: 2024, 2025 və 2026-cı illərdə regional mərhələyə vəsiqə
 • FireLand Hackathon: 5-ci yer
 • Gameponsjam Vol. 5: 5-ci yer
-• OYU GameDev Bootcamp: 8-ci yer`}};
+• OYU GameDev Bootcamp: 8-ci yer`},
+abdulla:{t:'Abdulla Abdullazadə',s:'Kibertəhlükəsizlik və proqram mühəndisliyi',u:'https://www.linkedin.com/in/abdullaxows/',l:'LinkedIn profili',b:`CanYouHack platformasının qurucusudur. Bu CTF platformasında kibertəhlükəsizlik praktiki tapşırıqlarla öyrənilir, beynəlxalq NovruzCTF 2026 yarışı da burada keçirilib.
+
+2026-cı ilin oktyabrından Expressbank-da DevSecOps təcrübəçisidir. Əvvəl Neurotime-da proqram mühəndisi işləyib.
+
+Nəticələri:
+• JOSEPHCUP 2025, VEX V5 robototexnika üzrə Azərbaycan çempionatı: robot bacarıqları üzrə 3-cü yer
+• SAF 2024, CubeSAT: komandanın mentoru kimi 2-ci yer
+• SAF 2024, VEX V5: “Amaze Award” mükafatı
+• SAF 2023: “Attractive Team” mükafatı
+• Respublika Fənn Olimpiadası, informatika: finalist
+• İDDA CUP: finalist
+• Beynəlxalq Kibertəhlükəsizlik Olimpiadası (NUS, Sinqapur): iştirakçı`}};
 const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
-  $('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});
+  if(w.u)$('da').innerHTML=`<a class="b o" href="${w.u}" target="_blank" rel="noopener">${w.l}</a>`;else{$('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});}
   $('db').lang=document.documentElement.lang;$('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;const im=b.querySelector('img');from=b;im.style.viewTransitionName='post';
   vt(()=>{im.style.viewTransitionName='';fillWho(WHO[b.dataset.who],im);dlg.showModal();document.documentElement.style.overflow='hidden';$('dm').firstChild.style.viewTransitionName='post'},()=>{const d=$('dm').querySelector('img');if(d)d.style.viewTransitionName=''})});
@@ -90,6 +114,8 @@ $('dx').addEventListener('click',shut);$('dp').addEventListener('click',()=>step
 dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});dlg.addEventListener('click',e=>e.target===dlg&&shut());
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b){list=POSTS.map((_,i)=>i);const c=b.closest('#posts li');if(c)list=hits;open(by(b.dataset.post),c||b)}});
+
+if(document.body.dataset.page)return; /* ayrıca səhifələrdə yalnız menyu və pəncərə işləyir */
 
 /* bloq siyahısı */
 const G=[['',L.all],['h',L.h],['t',L.t],['u',L.u],['x',L.x]];let g='',shown=12,hits=[];const page=12;
@@ -110,8 +136,7 @@ bt.forEach((b,i)=>b.addEventListener('click',()=>set(i)));hr.addEventListener('p
 
 /* uğurlu tələbələr: kartlar qövs üzrə özü sabit sürətlə sürüşür; siçan üstündə olanda dayanır */
 {const arc=$('arc'),ul=arc.firstElementChild,base=[...ul.children],n=base.length,mod=(v,m)=>((v%m)+m)%m;
-if(n>2){base.forEach((l,i)=>{const c=l.cloneNode(true);c.style.setProperty('--n',i);$('fgr').append(c)});
-const all=[...base];while(all.length<9)base.forEach(l=>{const c=l.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('button').tabIndex=-1;ul.append(c);all.push(c)});
+if(n>2){const all=[...base];while(all.length<9)base.forEach(l=>{const c=l.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('button').tabIndex=-1;ul.append(c);all.push(c)});
 const M=all.length,lim=Math.min(4.4,n/2),SPEED=1/4200;let W,w,pos=0,to=null,raf=0,last=0,vel=0,fan=calm?1:.12,open=calm,hold=null,moved=false,now=-1,play=!calm,over=false,seen=false,wait=0;
 all.forEach(l=>l.querySelector('img').draggable=false);arc.classList.add('on');$('fi').hidden=false;
 const say=i=>{now=i;const b=base[i].querySelector('button'),t=$('fnm');t.innerHTML='<b></b><span></span>';t.firstChild.textContent=b.querySelector('b').textContent;t.lastChild.textContent=b.querySelector('.pic~span').textContent;t.lastChild.className=t.firstChild.className='ch'};
@@ -134,10 +159,9 @@ arc.addEventListener('pointerdown',e=>{if(e.button)return;hold={x:e.clientX,s:e.
 addEventListener('pointermove',e=>{if(!hold)return;const dx=e.clientX-hold.x,dt=Math.max(1,e.timeStamp-hold.t);if(!moved&&Math.abs(e.clientX-hold.s)<6)return;if(!moved){moved=true;arc.classList.add('dr')}hold.x=e.clientX;hold.t=e.timeStamp;hold.v=hold.v*.6+dx/dt*.4;pos-=dx/(w*.95);go()});
 const drop=e=>{if(!hold)return;const v=e.timeStamp-hold.t>90?0:hold.v;hold=null;arc.classList.remove('dr');if(moved){const g=Math.round(pos-v*230/w);to=Math.abs(v)>.25?(v<0?Math.max(Math.ceil(pos),g):Math.min(Math.floor(pos),g)):Math.round(pos);rest();setTimeout(()=>moved=false,0)}go()};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 arc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();return}const l=e.target.closest('li');if(l){to=pos+mod(all.indexOf(l)-pos+M/2,M)-M/2;rest();go()}},true);
-$('telebeler').addEventListener('keydown',e=>{if(e.target.closest('.fgr'))return;if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)});
+$('telebeler').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)});
 $('fp').addEventListener('click',()=>turn(-1));$('fn').addEventListener('click',()=>turn(1));$('fo').addEventListener('click',()=>all[mod(Math.round(to??pos),M)].querySelector('button').click());
-dlg.addEventListener('close',()=>{wait=performance.now()+1500;go()});
-$('fall').addEventListener('click',()=>{const on=$('fgr').hidden;$('fgr').hidden=!on;$('fall').setAttribute('aria-expanded',on);$('fall').textContent=on?L.less:L.allS})}}
+dlg.addEventListener('close',()=>{wait=performance.now()+1500;go()});}}
 
 /* proqramlar */
 const pl=[...$('pr').children],pi=[...$('stage').children];
@@ -174,7 +198,4 @@ const m0=location.hash.match(/^#p-(.+)$/);if(m0&&by(m0[1])>=0)open(by(m0[1]));
 /* başlıq zolağı girişin üstündə tünd, sonra ağdır */
 {const hd=$('hd'),f=()=>hd.classList.toggle('dk',scrollY<$('hero').offsetHeight-hd.offsetHeight);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 
-/* nailiyyətlər: ilk 5 sətir, qalanı düymə ilə açılır */
-{const tr=[...document.querySelectorAll('#nt tbody tr')],bt=$('nm'),N=5,set=on=>{tr.slice(N).forEach((x,i)=>{x.hidden=!on;x.classList.toggle('new',on);x.style.setProperty('--n',i)});bt.setAttribute('aria-expanded',on);bt.textContent=on?L.few:L.allR(tr.length)};
-if(tr.length>N){bt.hidden=false;set(false);bt.addEventListener('click',()=>{const on=bt.getAttribute('aria-expanded')!=='true',y=bt.getBoundingClientRect().top;set(on);if(!on)scrollBy({top:bt.getBoundingClientRect().top-y,behavior:'instant'})})}}
-}
+})();
