@@ -1,31 +1,47 @@
 {
 const $=i=>document.getElementById(i);
-const menu=on=>{$('hd').classList.toggle('on',on);$('mb').setAttribute('aria-expanded',on);$('mb').textContent=on?'Bağla':'Menyu'};
+/* dil: /en səhifəsində mətnlər ingiliscədir */
+const EN=document.documentElement.lang==='en';
+const L=EN?{menu:'Menu',close:'Close',vid:'Watch the video',pics:'See all photos',open:'Open on Instagram',openT:'Open on Instagram: ',openP:'Open the post on Instagram',nobody:'This post has no text.',orig:'The original text is in Azerbaijani.',all:'All',h:'Hackathons',t:'Training',u:'Student success',x:'News',none:q=>`No posts found for “${q}”. Try another word or section.`,cnt:(a,b)=>`${a} of ${b} posts`,stop:'Pause the photos',play:'Play the photos',frame:'Instagram post'}
+:{menu:'Menyu',close:'Bağla',vid:'Videoya bax',pics:'Bütün şəkillərə bax',open:'Instagram-da aç',openT:'Instagram-da aç: ',openP:'Paylaşımı Instagram-da aç',nobody:'Bu paylaşımın mətni yoxdur.',all:'Hamısı',h:'Hakatonlar',t:'Təlimlər',u:'Tələbə uğurları',x:'Xəbərlər',none:q=>`“${q}” üzrə paylaşım tapılmadı. Başqa söz yaz, ya da bölməni dəyiş.`,cnt:(a,b)=>`${a} / ${b} paylaşım`,stop:'Fotoların hərəkətini dayandır',play:'Fotoları hərəkət etdir',frame:'Instagram paylaşımı'};
+if(EN){const M={yanvar:'January',fevral:'February',mart:'March',aprel:'April',may:'May',iyun:'June',iyul:'July',avqust:'August',sentyabr:'September',oktyabr:'October',noyabr:'November',dekabr:'December'},BY={'Odlar Yurdu Universiteti (Tələbə Elmi Cəmiyyəti)':'Odlar Yurdu University (Student Scientific Society)','Odlar Yurdu Universiteti':'Odlar Yurdu University','İnnovasiyalar Mərkəzi':'Innovation Center','OYU Tələbə Həmkarlar İttifaqı Komitəsi':'OYU Student Trade Union Committee','OYU İnkubasiya Mərkəzi':'OYU Incubation Center','OYU THİK İT Klubu':'OYU THİK IT Club','Odlar Yurdu Universiteti (Magistratura)':'Odlar Yurdu University (Master’s)'};
+  window.POSTS.forEach(p=>{const e=window.POSTS_EN[p.c];p.t=e.t;p.d=p.d.replace(/[a-z]+/,m=>M[m]||m);p.by=BY[p.by]||p.by;if(e.b)p.b=e.b;else p.o=p.b?1:0})}
+const menu=on=>{$('hd').classList.toggle('on',on);$('mb').setAttribute('aria-expanded',on);$('mb').textContent=on?L.close:L.menu};
 $('mb').addEventListener('click',()=>menu(!$('hd').classList.contains('on')));$('nv').addEventListener('click',e=>e.target.closest('a')&&menu(false));
 
 /* ---------- bloq, foto lent, yol xətti ---------- */
 const POSTS=window.POSTS,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const by=c=>POSTS.findIndex(p=>p.c===c),src=p=>p.w?`img/p/${p.c}.webp`:'img/logo.webp',ig=p=>`https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/`;
+const by=c=>POSTS.findIndex(p=>p.c===c),src=p=>p.w?`/img/p/${p.c}.webp`:'/img/logo.webp',ig=p=>`https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/`;
 const IG='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4.5"/><circle cx="10" cy="10" r="3.6"/><circle cx="14.3" cy="5.7" r=".6" fill="currentColor"/></svg>';
 
 /* post pəncərəsi */
 const dlg=$('dlg');let cur=-1,list=POSTS.map((_,i)=>i),from=null;
 const fill=i=>{cur=i;const p=POSTS[i];
-  $('dm').innerHTML=`<a href="${ig(p)}" target="_blank" rel="noopener" aria-label="Paylaşımı Instagram-da aç"><img src="${src(p)}" alt="${esc(p.t)}"></a>`;
+  $('dm').innerHTML=`<a href="${ig(p)}" target="_blank" rel="noopener" aria-label="${L.openP}"><img src="${src(p)}" alt="${esc(p.t)}"></a>`;
   $('dt').textContent=p.t;$('di').textContent=`${p.d}, ${p.by}`;
-  $('da').innerHTML=(p.w&&(p.v||p.m)?`<button class="b" type="button" id="em">${p.v?'Videoya bax':'Bütün şəkillərə bax'}</button>`:'')+`<a class="b o" href="${ig(p)}" target="_blank" rel="noopener">Instagram-da aç</a>`;
-  $('db').innerHTML=p.b?esc(p.b).replace(/(^|\s)(#[^\s#]+)/g,'$1<em>$2</em>'):'Bu paylaşımın mətni yoxdur.';
-  $('em')?.addEventListener('click',e=>{e.target.remove();$('dm').innerHTML=`<iframe src="https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/embed/" title="Instagram paylaşımı" allow="autoplay;encrypted-media;fullscreen" loading="eager"></iframe>`});
+  $('da').innerHTML=(p.w&&(p.v||p.m)?`<button class="b" type="button" id="em">${p.v?L.vid:L.pics}</button>`:'')+`<a class="b o" href="${ig(p)}" target="_blank" rel="noopener">${L.open}</a>`;
+  $('db').lang=p.o?'az':document.documentElement.lang;$('db').innerHTML=(p.o?`<small lang="en">${L.orig}</small>`:'')+(p.b?esc(p.b).replace(/(^|\s)(#[^\s#]+)/g,'$1<em>$2</em>'):L.nobody);
+  $('em')?.addEventListener('click',e=>{e.target.remove();$('dm').innerHTML=`<iframe src="https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/embed/" title="${L.frame}" allow="autoplay;encrypted-media;fullscreen" loading="eager"></iframe>`});
   dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;
   const k=list.indexOf(i);$('dp').disabled=k<=0;$('dn').disabled=k<0||k>=list.length-1;$('dp').style.opacity=$('dp').disabled?.35:1;$('dn').style.opacity=$('dn').disabled?.35:1};
 /* öz hekayəsi olan tələbə (Instagram paylaşımı yoxdur) */
-const WHO={amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
+const WHO=EN?{amin:{t:'Amin Rəhimov',s:'Computer engineering, English-taught program, 2nd year',p:'DfVBg1xiCjc',l:'DevOra at GameJam+',b:`Amin draws 2D art for games and is learning 3D modelling. He also works with Python and web programming.
+
+He is the art director of DevOra, the game studio he founded with his groupmates. The team is now making SOCCER PACKS, a football card game.
+
+Events he took part in during 2026:
+• OYU Game Jam: 5th place
+• GameJam+: 6th place
+• GamePons Jam: 10th place
+• GəncVİZYON Ideathon: finalist
+• Odlar Yurdu GameDev Bootcamp: participant
+• Replit AI & Dev Hackathon Baku: participant`}}:{amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
 
 Qrup yoldaşları ilə birlikdə qurduğu DevOra oyun studiyasının art direktorudur. Komanda hazırda SOCCER PACKS adlı futbol kart oyununu hazırlayır.
 
 2026-cı ildə iştirak etdiyi tədbirlər:
-• OU Game Jam: 5-ci yer
+• OYU Game Jam: 5-ci yer
 • GameJam+: 6-cı yer
 • GamePons Jam: 10-cu yer
 • GəncVİZYON ideyatonu: finalist
@@ -33,7 +49,7 @@ Qrup yoldaşları ilə birlikdə qurduğu DevOra oyun studiyasının art direkto
 • Replit AI & Dev Hackathon Baku: iştirakçı`}};
 const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
   $('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});
-  $('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};
+  $('db').lang=document.documentElement.lang;$('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};
 document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');from=b;im.style.viewTransitionName='post';
   vt(()=>{im.style.viewTransitionName='';fillWho(WHO[b.dataset.who],im);dlg.showModal();document.documentElement.style.overflow='hidden';$('dm').firstChild.style.viewTransitionName='post'},()=>{const d=$('dm').querySelector('img');if(d)d.style.viewTransitionName=''})}));
 const vt=(f,done)=>{if(!document.startViewTransition||calm){f();done?.();return}const t=document.startViewTransition(f);t.finished.finally(()=>done?.())};
@@ -50,14 +66,14 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='A
 document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b&&!moved){list=POSTS.map((_,i)=>i);const c=b.closest('#posts li');if(c)list=hits;open(by(b.dataset.post),c||b)}});
 
 /* bloq siyahısı */
-const G=[['','Hamısı'],['h','Hakatonlar'],['t','Təlimlər'],['u','Tələbə uğurları'],['x','Xəbərlər']];let g='',shown=12,hits=[];const page=12;
+const G=[['',L.all],['h',L.h],['t',L.t],['u',L.u],['x',L.x]];let g='',shown=12,hits=[];const page=12;
 $('chips').innerHTML=G.map(([k,n])=>`<button type="button" data-g="${k}" aria-pressed="${k===''}">${n} <span>${k?POSTS.filter(p=>p.g===k).length:POSTS.length}</span></button>`).join('');
-const card=(p,n)=>`<li class="new" style="--n:${n}"><a class="pic${p.w?'':' no'}" href="${ig(p)}" target="_blank" rel="noopener" aria-label="Instagram-da aç: ${esc(p.t)}"><img src="${src(p)}" alt="" loading="lazy"${p.w?` width="${p.w}" height="${p.h}"`:''}><i>${IG}</i></a><button type="button" data-post="${p.c}"><b>${esc(p.t)}</b><time>${p.d}</time></button></li>`;
-const low=t=>t.toLocaleLowerCase('az');
+const card=(p,n)=>`<li class="new" style="--n:${n}"><a class="pic${p.w?'':' no'}" href="${ig(p)}" target="_blank" rel="noopener" aria-label="${L.openT}${esc(p.t)}"><img src="${src(p)}" alt="" loading="lazy"${p.w?` width="${p.w}" height="${p.h}"`:''}><i>${IG}</i></a><button type="button" data-post="${p.c}"><b>${esc(p.t)}</b><time>${p.d}</time></button></li>`;
+const low=t=>t.toLocaleLowerCase(EN?'en':'az');
 const draw=add=>{const q=low($('q').value.trim());hits=POSTS.map((_,i)=>i).filter(i=>{const p=POSTS[i];return(!g||p.g===g)&&(!q||low(p.t+' '+p.b+' '+p.d).includes(q))});
   const el=$('posts'),part=hits.slice(add?shown-page:0,shown).map((i,n)=>card(POSTS[i],n)).join('');add?el.insertAdjacentHTML('beforeend',part):el.innerHTML=part;
-  $('none').hidden=!!hits.length;$('none').textContent=hits.length?'':`“${$('q').value.trim()}” üzrə paylaşım tapılmadı. Başqa söz yaz, ya da bölməni dəyiş.`;
-  $('more').hidden=shown>=hits.length;$('cnt').textContent=hits.length?`${Math.min(shown,hits.length)} / ${hits.length} paylaşım`:''};
+  $('none').hidden=!!hits.length;$('none').textContent=hits.length?'':L.none($('q').value.trim());
+  $('more').hidden=shown>=hits.length;$('cnt').textContent=hits.length?L.cnt(Math.min(shown,hits.length),hits.length):''};
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;shown=page;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 let tq;$('q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(()=>{shown=page;draw()},180)});
 $('more').addEventListener('click',()=>{shown+=page;draw(true)});draw();
@@ -66,10 +82,10 @@ $('more').addEventListener('click',()=>{shown+=page;draw(true)});draw();
 
 const R=[['stage:Df6mip5EQ9N:900:599','DhPZRqJIv9n','merkez:DeHB1HCCAOh:625:415','DbtYGIIgBAf','gamedev:DYwISVYiNHv:628:413','De9UG5CoRJo','DhSrCnHIoXw','DW81iCUiFu7','DUkpcmSCIS_','qrup:DfK1q0ugIqI:628:470','DaXfNeRCNDl','cheque:Df_3mCBob1V:1059:705','workshop-ai:DezevhOCATN:628:485','DXvp1saCOAr','DdEsJI3IU9Y','workshop:DgsFlJECEsy:820:543','DQpi6BBiJ7C','Ddy8Rk8IxpG']];
 const reel=$('reel'),rows=[...reel.querySelectorAll('.row')];
-const pic=x=>{const [a,c,w,h]=x.split(':');const p=POSTS[by(c||a)];return`<button type="button" data-post="${p.c}" aria-label="${esc(p.t)}"><img src="${c?`img/${a}.webp`:src(p)}" width="${w||p.w}" height="${h||p.h}" alt="" draggable="false"></button>`};
+const pic=x=>{const [a,c,w,h]=x.split(':');const p=POSTS[by(c||a)];return`<button type="button" data-post="${p.c}" aria-label="${esc(p.t)}"><img src="${c?`/img/${a}.webp`:src(p)}" width="${w||p.w}" height="${h||p.h}" alt="" draggable="false"></button>`};
 rows.forEach((r,i)=>{const t=R[i].map(pic).join('');r.innerHTML=t+t+t;[...r.children].slice(R[i].length).forEach(b=>{b.tabIndex=-1;b.setAttribute('aria-hidden','true')})});
 var moved=false;let run=!calm,over=false,pos=[0,0],vel=0,last=0,hold=null;const seen={v:true};
-const icon=()=>{$('pause').innerHTML=run?'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>':'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>';$('pause').setAttribute('aria-label',run?'Fotoların hərəkətini dayandır':'Fotoları hərəkət etdir')};icon();
+const icon=()=>{$('pause').innerHTML=run?'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>':'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>';$('pause').setAttribute('aria-label',run?L.stop:L.play)};icon();
 $('pause').addEventListener('click',e=>{e.stopPropagation();run=!run;icon()});
 const tick=t=>{const dt=Math.min(50,t-last);last=t;if(seen.v&&!document.hidden){const auto=run&&!over&&!hold?dt*.032:0;rows.forEach((r,i)=>{const w=r.scrollWidth/3+4;pos[i]+=(i?-1:1)*auto-(hold?0:vel);pos[i]=((pos[i]%w)+w)%w;r.style.transform=`translate3d(${-pos[i]}px,0,0)`});vel*=.94;if(Math.abs(vel)<.05)vel=0}requestAnimationFrame(tick)};requestAnimationFrame(tick);
 new IntersectionObserver(([e])=>seen.v=e.isIntersecting).observe(reel);
@@ -106,6 +122,8 @@ way.classList.add('on');lay();addEventListener('scroll',track,{passive:true});le
 /* rəqəmlər, menyu işarəsi, geri sayım */
 const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);if(calm)return;const n=+e.target.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});document.querySelectorAll('[data-n]').forEach(x=>cnt.observe(x));
 const nav=[...document.querySelectorAll('#nv a:not(.b)')],spy=new IntersectionObserver(es=>es.forEach(e=>{const a=nav.find(x=>x.hash==='#'+e.target.id);if(a)a.classList.toggle('on',e.isIntersecting)}),{rootMargin:'-45% 0px -54% 0px'});nav.forEach(a=>spy.observe(document.querySelector(a.hash)));
+/* dil dəyişəndə eyni bölmədə qalır */
+const lg=document.querySelector('.lng a');lg.addEventListener('click',()=>{const a=nav.find(x=>x.classList.contains('on'));lg.hash=a?a.hash:''});
 /* birbaşa paylaşım linki */
 const m0=location.hash.match(/^#p-(.+)$/);if(m0&&by(m0[1])>=0)open(by(m0[1]));
 }
