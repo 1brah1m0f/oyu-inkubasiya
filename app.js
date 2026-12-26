@@ -36,7 +36,20 @@ Events he took part in during 2026:
 • GamePons Jam: 10th place
 • GəncVİZYON Ideathon: finalist
 • Odlar Yurdu GameDev Bootcamp: participant
-• Replit AI & Dev Hackathon Baku: participant`}}:{amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
+• Replit AI & Dev Hackathon Baku: participant`},
+kenan:{t:'Kənan Əhmədov',s:'Information technology, 3rd year',p:'DQpeuSgCFrE',l:'ICPC result',b:`Kənan is a full stack developer who works with TypeScript, React and Node.js.
+
+His latest project is Sərfəli Səbət, a service that compares prices in Azerbaijani supermarkets and works out the total cost of a basket.
+
+He completed the front-end course at Div Academy with a first-degree diploma, and finished the back-end course in December 2026.
+
+He founded the game studio HamsterGang, which was accepted into the Gamepons Compass IV incubation program. The studio has released the games Donertective and After Zero.
+
+Results:
+• ICPC Azerbaijan: qualified for the regional round in 2024, 2025 and 2026
+• FireLand Hackathon: 5th place
+• Gameponsjam Vol. 5: 5th place
+• OYU GameDev Bootcamp: 8th place`}}:{amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
 
 Qrup yoldaşları ilə birlikdə qurduğu DevOra oyun studiyasının art direktorudur. Komanda hazırda SOCCER PACKS adlı futbol kart oyununu hazırlayır.
 
@@ -46,7 +59,20 @@ Qrup yoldaşları ilə birlikdə qurduğu DevOra oyun studiyasının art direkto
 • GamePons Jam: 10-cu yer
 • GəncVİZYON ideyatonu: finalist
 • Odlar Yurdu GameDev Bootcamp: iştirakçı
-• Replit AI & Dev Hackathon Baku: iştirakçı`}};
+• Replit AI & Dev Hackathon Baku: iştirakçı`},
+kenan:{t:'Kənan Əhmədov',s:'İnformasiya texnologiyaları, 3-cü kurs',p:'DQpeuSgCFrE',l:'ICPC nəticəsi',b:`Full stack proqramçıdır, TypeScript, React və Node.js ilə işləyir.
+
+Son layihəsi Sərfəli Səbətdir: Azərbaycan supermarketlərində qiymətləri müqayisə edən və səbətin ümumi məbləğini hesablayan xidmət.
+
+Div Academy-nin frontend kursunu I dərəcəli diplomla, backend kursunu isə 2026-cı ilin dekabrında bitirib.
+
+HamsterGang oyun studiyasının təsisçisidir. Studiya Gamepons Compass IV inkubasiya proqramına qəbul olunub, Donertective və After Zero oyunlarını buraxıb.
+
+Nəticələri:
+• ICPC Azerbaijan: 2024, 2025 və 2026-cı illərdə regional mərhələyə vəsiqə
+• FireLand Hackathon: 5-ci yer
+• Gameponsjam Vol. 5: 5-ci yer
+• OYU GameDev Bootcamp: 8-ci yer`}};
 const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
   $('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});
   $('db').lang=document.documentElement.lang;$('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};
