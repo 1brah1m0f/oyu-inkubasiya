@@ -97,7 +97,7 @@ Nəticələri:
 • Respublika Fənn Olimpiadası, informatika: finalist
 • İDDA CUP: finalist
 • Beynəlxalq Kibertəhlükəsizlik Olimpiadası (NUS, Sinqapur): iştirakçı`}};
-const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
+const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src').replace('-genis','')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
   if(w.u)$('da').innerHTML=`<a class="b o" href="${w.u}" target="_blank" rel="noopener">${w.l}</a>`;else{$('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});}
   $('db').lang=document.documentElement.lang;$('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;const im=b.querySelector('img');from=b;im.style.viewTransitionName='post';

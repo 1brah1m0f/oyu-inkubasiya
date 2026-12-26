@@ -16,6 +16,7 @@ def students(L,home,t,d):
     big='';small=''
     for n,b in enumerate(li):
         at=re.search(r'data-(?:post|who)="[^"]+"',b)[0]; im=re.search(r'<img [^>]+>',b)[0]; nm=re.search(r'<b>(.*?)</b>',b)[1]; ds=re.search(r'</b><span>(.*?)</span>',b,re.S)[1]
+        if n<6: im=im.replace('/img/s-amin.webp','/img/s-amin-genis.webp')  # iri kartda yazı üzün altında qalsın
         if n<6: big+=f'<li><button type="button" {at}>{im.replace(" loading=\"lazy\"","") if n<2 else im}<span class="nm"><b>{nm}</b><span>{ds}</span></span></button></li>'
         else: small+=f'<li><button class="rr" type="button" aria-expanded="false">{im}<b>{nm}</b>{PL}</button><div class="fold"><div><p>{ds}</p><button class="b" type="button" {at}>{"Daha ətraflı" if L=="az" else "More details"}<img src="{re.search(chr(34)+"(/img/[^"+chr(34)+"]+)",im)[1]}" alt="" hidden></button></div></div></li>'
     return f'<div class="w sub">{bk(L,home,"telebeler")}<h1>{t}</h1><p class="ld">{d}</p><ul class="bp">{big}</ul>'+(f'<ul class="acc sl">{small}</ul>' if small else '')+cta+'</div>'
