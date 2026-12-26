@@ -6,9 +6,9 @@ def sec(h,i): a=h.index(f'<section id="{i}"'); return h[a:h.index('</section>',a
 P=[('startaplar','startups',lambda h:re.search(r'<div class="stk kt">.*</article></div>',sec(h,'startaplar'),re.S)[0].replace('stk kt','stk'),
     {'az':('Startaplarımız','Mərkəzin ətrafında böyüyən komandalar, qurduqları məhsullar və əlaqə məlumatları.'),'en':('Our startups','Teams growing around the center, their products and contact details.')}),
    ('telebeler','students',lambda h:re.search(r'<ul class="st2">.*?</ul>',sec(h,'telebeler'),re.S)[0]+'\n'+re.search(r'<div class="cta">.*?</div>',sec(h,'telebeler'),re.S)[0],
-    {'az':('Uğurlu tələbələrimiz','Ətraflı məlumat üçün tələbənin şəklinə basın.'),'en':('Our successful students','Select a student’s photo for details.')}),
+    {'az':('Uğurlu tələbələrimiz','Layihə və müsabiqələrdə uğur qazanmış tələbələrimiz.'),'en':('Our successful students','Students who have succeeded in projects and competitions.')}),
    ('nailiyyetler','results',lambda h:re.search(r'<table.*?</table>',sec(h,'nailiyyetler'),re.S)[0].replace('nt kt','nt'),
-    {'az':('Tələbələrimizin nailiyyətləri','Hakaton, ideyaton və müsabiqələrdə qazanılan bütün nəticələr. Altından xətt çəkilmiş adlar ətraflı məlumatı açır.'),'en':('Our students’ achievements','All results from hackathons, ideathons and competitions. Underlined names open more details.')})]
+    {'az':('Tələbələrimizin nailiyyətləri','Hakaton, ideyaton və müsabiqələrdə qazanılan bütün nəticələr.'),'en':('Our students’ achievements','All results from hackathons, ideathons and competitions.')})]
 for az,en,body,T in P:
     for L,src,home,url,other in (('az','index.html','/',f'/{az}',f'/en/{en}'),('en','en/index.html','/en',f'/en/{en}',f'/{az}')):
         h=(R/src).read_text(encoding='utf8'); t,d=T[L]; site=re.search(r'<title>(.*?)</title>',h)[1]
