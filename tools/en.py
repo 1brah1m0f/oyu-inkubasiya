@@ -6,7 +6,7 @@ T={
 'OYU Startap və İnkubasiya Mərkəzi':'OYU Startup and Incubation Center',
 'Odlar Yurdu Universitetinin Startap və İnkubasiya Mərkəzi: proqramlar, hakatonlar, təlimlər və tələbələrimizin uğurları.':'The Startup and Incubation Center of Odlar Yurdu University in Baku: programs, hackathons, training and what our students have achieved.',
 'Tələbə ideyaları üçün startap mərkəzi. Proqramlar, startaplar və tələbələrimizin uğurları.':'A startup center for student ideas. Programs, startups and what our students have achieved.',
-'OYU Startap və':'OYU Startup and','İnkubasiya Mərkəzi':'Incubation Center','Menyu':'Menu','Əsas menyu':'Main menu',
+'OYU Startap və':'OYU Startup and','İnkubasiya Mərkəzi':'Incubation Center','Menyu':'Menu','Bölmələr':'Sections','Səhifənin bölmələri':'Page sections','Əlaqə':'Contact','Xəritədə baxın':'View on the map','Yuxarı qayıdın':'Back to top','© 2026 Odlar Yurdu Universiteti':'© 2026 Odlar Yurdu University','Əsas menyu':'Main menu',
 'Proqramlar':'Programs','Startaplar':'Startups','Studiyalar':'Studios','Tələbələr':'Students','Yolumuz':'Milestones','Bloq':'Blog','Haqqımızda':'About','Qeydiyyat':'Register',
 'Odlar Yurdu Universitetində hakaton, bootcamp və təlimlər keçiririk. Tələbələrə komanda qurmaqda və ideyanı prototipə çatdırmaqda kömək edirik.':'We run hackathons, bootcamps and training at Odlar Yurdu University in Baku. We help students build a team and take an idea to a working prototype.',
 'Proqramlara baxın':'See the programs','Tədbirlərdən fotolar':'Photos from our events','Fotoların hərəkətini dayandırın':'Pause the photos',
