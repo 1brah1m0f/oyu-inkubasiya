@@ -12,7 +12,7 @@ $('mb').addEventListener('click',()=>menu(!$('hd').classList.contains('on')));$(
 /* ---------- bloq, foto lent, yol xətti ---------- */
 const POSTS=window.POSTS,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const by=c=>POSTS.findIndex(p=>p.c===c),src=p=>p.w?`/img/p/${p.c}.webp`:'/img/logo.webp',ig=p=>`https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/`;
+const by=c=>POSTS.findIndex(p=>p.c===c),src=p=>p.w?`/img/p/${p.c}.webp${p.v?"?v=2":""}`:'/img/logo.webp',ig=p=>`https://www.instagram.com/${p.v?'reel':'p'}/${p.c}/`;
 const IG='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4.5"/><circle cx="10" cy="10" r="3.6"/><circle cx="14.3" cy="5.7" r=".6" fill="currentColor"/></svg>';
 
 /* post pəncərəsi */
