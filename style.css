@@ -239,3 +239,4 @@ footer li a,footer nav a:not(.b){display:inline-block;padding:6px 0;color:#d3e1f
 .nx .cd{position:relative}.cov{color:inherit;text-decoration:none}.cov::after{content:"";position:absolute;inset:0;z-index:1}.cov:focus-visible{outline:0}.cov:focus-visible::after{outline:3px solid var(--navy);outline-offset:6px;border-radius:16px}.nx .acts{position:relative;z-index:2;margin-top:16px;width:fit-content}.b[disabled]{color:var(--body);background:#eef2f6;border-color:#dbe2ea;cursor:not-allowed;pointer-events:none}
 @media(hover:hover){.nx .cd:hover .cov{color:var(--navy)}.nx .cd:hover .pic img{transform:scale(1.03)}}
 @media(min-width:680px) and (max-width:900px){.way .nx .cd .pic{grid-row:1/7}}
+@media(min-width:680px){.bp .wd{grid-column:1/-1}.bp .wd button{aspect-ratio:2.1/1}.bp .wd img[src*=sixi],.bp .wd button:hover img[src*=sixi]{transform:none;object-position:50% 14%}}

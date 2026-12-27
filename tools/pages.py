@@ -10,14 +10,16 @@ TX=lambda s:re.sub(r'<[^>]+>','',s).strip()
 SRC={'az':(R/'index.html').read_text(encoding='utf8'),'en':(R/'en/index.html').read_text(encoding='utf8')}
 bk=lambda L,home,i:f'<a class="bk" href="{home}#{i}">{BK}{"Ana səhifə" if L=="az" else "Home page"}</a>'
 
-# --- tələbələr: ilk 6 nəfər böyük portret, sonrakılar açılan siyahı ---
+# --- tələbələr: 8 nəfərə qədər hamı böyük portret (say təkdirsə, birinci kart enli), çox olanda ilk 6 böyük, qalanı açılan siyahı ---
 def students(L,home,t,d):
     h=SRC[L]; li=re.findall(r'<li class="so">(<button .*?</button>)</li>',sec(h,'telebeler'),re.S); cta=re.search(r'<div class="cta">.*?</div>',sec(h,'telebeler'),re.S)[0]
-    big='';small=''
+    big='';small='';big_n=len(li) if len(li)<=8 else 6
     for n,b in enumerate(li):
         at=re.search(r'data-(?:post|who)="[^"]+"',b)[0]; im=re.search(r'<img [^>]+>',b)[0]; nm=re.search(r'<b>(.*?)</b>',b)[1]; ds=re.search(r'</b><span>(.*?)</span>',b,re.S)[1]
-        if n<6: im=im.replace('/img/s-amin.webp','/img/s-amin-genis.webp')  # iri kartda yazı üzün altında qalsın
-        if n<6: big+=f'<li><button type="button" {at}>{im.replace(" loading=\"lazy\"","") if n<2 else im}<span class="nm"><b>{nm}</b><span>{ds}</span></span></button></li>'
+        if n<big_n: im=im.replace('/img/s-amin.webp','/img/s-amin-genis.webp')  # iri kartda yazı üzün altında qalsın
+        w=n==0 and big_n%2==1
+        if w: im=f'<picture><source media="(min-width:680px)" srcset="/img/n-netty.webp">{im}</picture>'
+        if n<big_n: big+=f'<li{" class=\"wd\"" if w else ""}><button type="button" {at}>{im.replace(" loading=\"lazy\"","") if n<2 else im}<span class="nm"><b>{nm}</b><span>{ds}</span></span></button></li>'
         else: small+=f'<li><button class="rr" type="button" aria-expanded="false">{im}<b>{nm}</b>{PL}</button><div class="fold"><div><p>{ds}</p><button class="b" type="button" {at}>{"Daha ətraflı" if L=="az" else "More details"}<img src="{re.search(chr(34)+"(/img/[^"+chr(34)+"]+)",im)[1]}" alt="" hidden></button></div></div></li>'
     return f'<div class="w sub">{bk(L,home,"telebeler")}<h1>{t}</h1><p class="ld">{d}</p><ul class="bp">{big}</ul>'+(f'<ul class="acc sl">{small}</ul>' if small else '')+cta+'</div>'
 

@@ -61,7 +61,18 @@ Results:
 • SAF 2023: Attractive Team award
 • National Subject Olympiad, informatics: finalist
 • İDDA CUP: finalist
-• International Cyber Security Olympiad (NUS, Singapore): participant`}}:{amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
+• International Cyber Security Olympiad (NUS, Singapore): participant`},
+okan:{t:'Okan Əliyev',s:'Game developer. Information technology, English-taught program, 2nd year',p:'DfVBg1xiCjc',l:'DevOra at GameJam+',b:`Okan develops games. He is one of the founders of the game studio DevOra.
+
+He is working on four game projects. One is being prepared for release, and the other three are at the demo stage.
+
+He is taking part in a game incubation program organized by the Ministry of Culture with the support of the Creative Center.
+
+Results:
+• OYU Game Jam: 5th place, 2,200 AZN prize
+• GameJam+ 2026: 6th place out of 19 teams
+• Global Game Jam: participant
+• Sumqayıt Cup 2026: represented the university in the programming contest`}}:{amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
 
 Qrup yoldaşları ilə birlikdə qurduğu DevOra oyun studiyasının art direktorudur. Komanda hazırda SOCCER PACKS adlı futbol kart oyununu hazırlayır.
 
@@ -96,7 +107,18 @@ Nəticələri:
 • SAF 2023: “Attractive Team” mükafatı
 • Respublika Fənn Olimpiadası, informatika: finalist
 • İDDA CUP: finalist
-• Beynəlxalq Kibertəhlükəsizlik Olimpiadası (NUS, Sinqapur): iştirakçı`}};
+• Beynəlxalq Kibertəhlükəsizlik Olimpiadası (NUS, Sinqapur): iştirakçı`},
+okan:{t:'Okan Əliyev',s:'Game developer. İnformasiya texnologiyaları, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyun hazırlayır. DevOra oyun studiyasının qurucularındandır.
+
+Dörd oyun layihəsi üzərində işləyir. Biri satışa hazırlanır, qalan üçü demo mərhələsindədir.
+
+Mədəniyyət Nazirliyinin təşkilatçılığı və Yaradıcı Mərkəzin dəstəyi ilə keçirilən oyun inkubasiya proqramının iştirakçısıdır.
+
+Nəticələri:
+• OYU Game Jam: 5-ci yer, 2200 AZN mükafat
+• GameJam+ 2026: 19 komanda arasında 6-cı yer
+• Global Game Jam: iştirakçı
+• Sumqayıt Cup 2026: proqramlaşdırma müsabiqəsində universiteti təmsil edib`}};
 const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src').replace('-genis','')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
   if(w.u)$('da').innerHTML=`<a class="b o" href="${w.u}" target="_blank" rel="noopener">${w.l}</a>`;else{$('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});}
   $('db').lang=document.documentElement.lang;$('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};
