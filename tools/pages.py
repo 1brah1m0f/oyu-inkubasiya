@@ -18,7 +18,7 @@ def students(L,home,t,d):
         at=re.search(r'data-(?:post|who)="[^"]+"',b)[0]; im=re.search(r'<img [^>]+>',b)[0]; nm=re.search(r'<b>(.*?)</b>',b)[1]; ds=re.search(r'</b><span>(.*?)</span>',b,re.S)[1]
         if n<big_n: im=im.replace('/img/s-amin.webp','/img/s-amin-genis.webp')  # iri kartda yazı üzün altında qalsın
         w=n==0 and big_n%2==1
-        if w: im=f'<picture><source media="(min-width:680px)" srcset="/img/s-sixi-genis.webp">{im}</picture>'
+        if w: im=f'<picture><source media="(min-width:680px)" srcset="/img/s-leyla-genis.webp">{im}</picture>'
         if n<big_n: big+=f'<li{" class=\"wd\"" if w else ""}><button type="button" {at}>{im.replace(" loading=\"lazy\"","") if n<2 else im}<span class="nm"><b>{nm}</b><span>{ds}</span></span></button></li>'
         else: small+=f'<li><button class="rr" type="button" aria-expanded="false">{im}<b>{nm}</b>{PL}</button><div class="fold"><div><p>{ds}</p><button class="b" type="button" {at}>{"Daha ətraflı" if L=="az" else "More details"}<img src="{re.search(chr(34)+"(/img/[^"+chr(34)+"]+)",im)[1]}" alt="" hidden></button></div></div></li>'
     return f'<div class="w sub">{bk(L,home,"telebeler")}<h1>{t}</h1><p class="ld">{d}</p><ul class="bp">{big}</ul>'+(f'<ul class="acc sl">{small}</ul>' if small else '')+cta+'</div>'
@@ -52,46 +52,18 @@ def results(L,home,t,d):
         out+=f'<li><button class="rr" type="button" aria-expanded="false">{num}<span class="ti"><b>{b["ct"]}</b><span>{b["nm"]}</span></span><span class="nt2">{note}</span><span class="mo">{mon}</span>{PL}</button><div class="fold"><div><div class="fg{"" if img else " fx1"}">{img}<div>{info(L,x,a["p"])}</div></div></div></div></li>'
     return top+f'<div class="w rb">{out}</ul></div>'
 
-# --- startaplar: dördü də eyni quruluşda, açıq ---
+# --- startaplar: açılan sətirlər (biri açılanda digəri bağlanır) ---
 TAG={'c-lu':('Tədbir keçirən icmalar üçün platforma','Platform for communities that run events'),'c-ss':('Dənizdə neft sızmasının aşkarlanması','Oil spill detection at sea'),'c-op':('Könüllülük və mübadilə proqramları','Volunteering and exchange programs'),'c-cy':('Kibertəhlükəsizlik üzrə praktiki təlim','Hands-on cybersecurity training')}
 def startups(L,home,t,d):
-    nav='';out=''
-    for c,b in re.findall(r'<article class="sp (c-\w+)">(.*?)</article>',sec(SRC[L],'startaplar'),re.S):
+    out=''
+    for i,(c,b) in enumerate(re.findall(r'<article class="sp (c-\w+)">(.*?)</article>',sec(SRC[L],'startaplar'),re.S)):
         tx=re.search(r'<div class="tx">(.*)</div><div class="shot"',b,re.S)[1]; shot=b[b.index('<div class="shot"'):]
-        h3=re.search(r'<h3.*?</h3>',tx)[0]; lg=re.search(r'<img class="lgo[^>]*>',tx)[0]; nm=TX(h3); rest=tx.replace(lg,'').replace(h3,'')
-        tg=TAG[c][L=='en']; rest=rest.replace(f'<p>{tg}. ','<p>').replace(f'<p>A {tg[0].lower()+tg[1:]}. ','<p>')  # başlıqla eyni cümlə təkrarlanmasın
-        lg=re.sub(r'class="[^"]*" ','',lg); word=nm if c=='c-ss' else ''; site=re.search(r'<a class="b" href="https://([^"]+)"',rest)[1]
-        if not word: lg=lg.replace('alt=""',f'alt="{nm}"')
-        nav+=f'<a class="{c}" href="#{nm.lower()}">{lg}{word}</a>'
-        out+=f'<section class="su {c}" id="{nm.lower()}"><div class="tx"><div class="hl">{lg}{word}</div><h2>{TAG[c][L=="en"]}</h2>{rest}</div><div class="br"><i>{site}</i>{shot}</div></section>'
-    return f'<div class="w sub">{bk(L,home,"startaplar")}<h1>{t}</h1><p class="ld">{d}</p><div class="sx">{nav}</div>{out}</div>'
+        lg=re.search(r'<img class="lgo[^>]*>',tx)[0]; nm=TX(re.search(r'<h3.*?</h3>',tx)[0]); rest=tx.replace(lg,'').replace(re.search(r'<h3.*?</h3>',tx)[0],'')
+        lg=re.sub(r'class="[^"]*"','',lg); tag=TAG[c][L=='en']; on=i==0
+        out+=f'<li class="{c}{" on" if on else ""}" id="{nm.lower()}"><button class="rr" type="button" aria-expanded="{str(on).lower()}"><span class="tl {c}">{lg}</span><b>{nm}</b><span class="tg2">{tag}</span>{PL}</button><div class="fold"><div><span class="gn" aria-hidden="true">{nm}</span><div class="sg2"><div class="tx">{rest}</div>{shot}</div></div></div></li>'
+    return f'<div class="w sub">{bk(L,home,"startaplar")}<h1>{t}</h1><p class="ld">{d}</p><ul class="acc sts">{out}</ul></div>'
 
-# --- tərəfdaşlar: birgə işlər (faktlar mərkəzin Instagram paylaşımlarındandır), loqolar, əməkdaşlıq formaları ---
-C=[('yol-jam','DYwISVYiNHv',
- ('Xsolla, İRİA, IGDA Azerbaijan','OYU GameDev Program','Altı həftəlik ödənişsiz proqram üç günlük oyun hakatonu ilə bitdi. Yerli oyun studiyası Nomadman Studio da təşkilatçılardan idi. Xsolla Baku ilə universitet arasında əməkdaşlıq memorandumu var.',[('6','həftə'),('18','təlim'),('16 000 $','mükafat')]),
- ('Xsolla, IDDA, IGDA Azerbaijan','OYU GameDev Program','A free six-week program that ended with a three-day game hackathon. The local studio Nomadman Studio was also among the organizers. Xsolla Baku and the university have signed a memorandum of cooperation.',[('6','weeks'),('18','sessions'),('$16,000','in prizes')])),
-('yol-fireland','DRp094Xl8rW',
- ('Coders Azerbaijan, İRİA, GDG Baku','FireLand Hackathon','Coders Azerbaijan sponsor, İRİA və GDG Baku tərəfdaş oldu. Tərəfdaşların mütəxəssisləri komandalara mentorluq etdi.',[('20','komanda'),('80+','tələbə'),('2','gün')]),
- ('Coders Azerbaijan, IDDA, GDG Baku','FireLand Hackathon','Coders Azerbaijan was the sponsor, IDDA and GDG Baku were partners. Specialists from the partners mentored the teams.',[('20','teams'),('80+','students'),('2','days')])),
-('cheque','DgIG4l-DVIJ',
- ('Holberton School Azerbaijan','CyberAI Hackathon','Holberton School ilk beşliyə düşən komandaların hər birinə süni intellekt və kibertəhlükəsizlik üzrə kurs hədiyyə etdi.',[('10','finalçı komanda'),('6000 AZN','mükafat')]),
- ('Holberton School Azerbaijan','CyberAI Hackathon','Holberton School gave courses in artificial intelligence and cybersecurity to each of the top five teams.',[('10','finalist teams'),('6,000 AZN','in prizes')])),
-('tr-binance','DgsFlJECEsy',
- ('Binance Academy','Blokçeyn workshopu','Binance Academy-nin spikerləri tələbələrə blokçeyn, virtual aktivlər və investisiya riskləri barədə danışdı.',[]),
- ('Binance Academy','Blockchain workshop','Speakers from Binance Academy talked to students about blockchain, virtual assets and investment risks.',[]))]
-def partners(L,home,t,d):
-    e=L=='en'; out=''
-    for im,post,az,en in C:
-        who,nm,p,f=en if e else az
-        dl='<dl>'+''.join(f'<div><dd>{a}</dd><dt>{b}</dt></div>' for a,b in f)+'</dl>' if f else ''
-        out+=f'<article><img src="/img/{im}.webp" alt="{nm}" loading="lazy"><div><p class="tb">{who}</p><h2>{nm}</h2><p>{p}</p>{dl}<button class="b o" type="button" data-post="{post}">{"Read more" if e else "Ətraflı"}</button></div></article>'
-    lg=re.search(r'<ul class="lg">.*?</ul>',sec(SRC[L],'terefdaslar'),re.S)[0]
-    W=(['Sponsor a hackathon or bootcamp prize','Run a training session or workshop','Send mentors and judges','Give the winners courses'] if e else ['Hakaton və ya bootcamp mükafatına sponsor olmaq','Təlim və ya workshop keçirmək','Mentor və münsif göndərmək','Qaliblərə kurs hədiyyə etmək'])
-    T3=('Become a partner','These are the ways our partners have worked with us so far. If you have another idea, write to us.','Write on Instagram') if e else ('Tərəfdaş olun','İndiyədək tərəfdaşlarla belə işləmişik. Başqa təklifiniz varsa, bizə yazın.','Instagram-da yazın')
-    return f'<div class="w sub">{bk(L,home,"terefdaslar")}<h1>{t}</h1><p class="tq">{d}</p><div class="tk">{out}</div><section class="tl2"><h2>{"Everyone who has supported us" if e else "Bizə dəstək olanlar"}</h2>{lg}</section><section class="tj"><div><h2>{T3[0]}</h2><p>{T3[1]}</p><div class="acts"><a class="b" href="https://ig.me/m/oyu.incubation" target="_blank" rel="noopener">{T3[2]}</a></div></div><ul>{"".join(f"<li>{x}</li>" for x in W)}</ul></section></div>'
-
-P=[('terefdaslar','partners',partners,{'az':('Tərəfdaşlarımız','Hakaton, bootcamp və təlimlərimizi dövlət qurumları, şirkətlər və icmalarla birlikdə keçiririk.'),'en':('Our partners','We run our hackathons, bootcamps and training together with public institutions, companies and communities.')}),
-   ('startaplar','startups',startups,{'az':('Startaplarımız','Mərkəzin ətrafında böyüyən komandalar, qurduqları məhsullar və əlaqə məlumatları.'),'en':('Our startups','Teams growing around the center, their products and contact details.')}),
+P=[('startaplar','startups',startups,{'az':('Startaplarımız','Mərkəzin ətrafında böyüyən komandalar, qurduqları məhsullar və əlaqə məlumatları.'),'en':('Our startups','Teams growing around the center, their products and contact details.')}),
    ('telebeler','students',students,{'az':('Uğurlu tələbələrimiz','Layihə və müsabiqələrdə uğur qazanmış tələbələrimiz.'),'en':('Our successful students','Students who have succeeded in projects and competitions.')}),
    ('nailiyyetler','results',results,{'az':('Tələbələrimizin nailiyyətləri','Hakaton, ideyaton və müsabiqələrdə qazanılan bütün nəticələr.'),'en':('Our students’ achievements','All results from hackathons, ideathons and competitions.')})]
 for az,en,body,T in P:

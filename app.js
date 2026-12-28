@@ -179,7 +179,9 @@ document.querySelectorAll('.shot').forEach(s=>{const l=s.querySelector('.lens'),
   s.addEventListener('pointermove',at);s.addEventListener('pointerdown',at);['pointerleave','pointercancel'].forEach(n=>s.addEventListener(n,()=>s.classList.remove('z')))});
 
 /* ayrıca səhifələrdə açılan sətirlər */
-document.querySelectorAll('.acc>li>.rr').forEach(b=>b.addEventListener('click',()=>{const on=b.parentElement.classList.toggle('on');b.setAttribute('aria-expanded',on)}));
+document.querySelectorAll('.acc>li>.rr').forEach(b=>b.addEventListener('click',()=>{const l=b.parentElement,on=!l.classList.contains('on'),one=on&&l.closest('.sts');
+  if(one){/* startaplarda bir dənəsi açıq qalır: digəri bağlananda toxunulan sətir yerindən tərpənmir, sonra başlığın altına gəlir */const y=b.getBoundingClientRect().top;[...one.children].forEach(x=>{if(x===l||!x.classList.contains('on'))return;x.classList.add('cl');x.classList.remove('on');x.firstElementChild.setAttribute('aria-expanded',false);x.offsetHeight;requestAnimationFrame(()=>x.classList.remove('cl'))});scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})}
+  l.classList.toggle('on',on);b.setAttribute('aria-expanded',on);if(one)scrollTo({top:l.getBoundingClientRect().top+scrollY-$('hd').offsetHeight-14,behavior:calm?'instant':'smooth'})}));
 {const l=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(l&&l.matches('.acc>li')&&!l.classList.contains('on'))l.querySelector('.rr').click()}
 if(document.body.dataset.page)return; /* ayrıca səhifələrdə yalnız menyu və pəncərə işləyir */
 
@@ -252,14 +254,16 @@ b.forEach(x=>x.addEventListener('click',()=>{const c=l.querySelector('li');l.scr
 /* oyun studiyaları: layihə seçiləndə şəkli göstərilir */
 document.querySelectorAll('.gs').forEach(s=>{const b=[...s.querySelectorAll('.gt button')],f=[...s.querySelectorAll('figure')];b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach((y,j)=>y.setAttribute('aria-pressed',i===j));f.forEach((y,j)=>y.classList.toggle('on',i===j))}))});
 
-/* yol: xətt yana gedir, loqo sürüşdürdükcə üzərində irəliləyir */
-{const way=$('way'),sc=way.querySelector('.yl'),li=[...sc.querySelectorAll('li')],sv=$('ws'),[p0,p1]=sv.children;let pts=[],len=0,at=0,goal=0,busy=false,seen=calm;way.classList.add('on');
-const lay=()=>{const r=sc.getBoundingClientRect();pts=li.map(l=>{const d=l.querySelector('.dt2').getBoundingClientRect();return[d.left-r.left+sc.scrollLeft+d.width/2,d.top-r.top+d.height/2]});sv.setAttribute('width',sc.scrollWidth);
-  let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],m=(a+c)/2;d+=` C${m},${b} ${m},${e} ${c},${e}`}p0.setAttribute('d',d);p1.setAttribute('d',d);len=p1.getTotalLength();p1.style.strokeDasharray=len;aim(true)};
-const put=()=>{const p=p1.getPointAtLength(at);p1.style.strokeDashoffset=len-at;$('mk').style.transform=`translate(${p.x}px,${p.y}px)`;li.forEach((l,i)=>l.classList.toggle('in',pts[i][0]<=p.x+20))};
-const go=()=>{at+=(goal-at)*.13;if(Math.abs(goal-at)<.6)at=goal;put();if(at!==goal)requestAnimationFrame(go);else busy=false};
-const aim=now=>{const m=sc.scrollWidth-sc.clientWidth,k=m>4?sc.scrollLeft/m:1,a=sc.clientWidth*.42/sc.scrollWidth;goal=seen?len*(a+(1-a)*k):0;if(now===true||calm){at=goal;put()}else if(!busy&&at!==goal){busy=true;requestAnimationFrame(go)}};
-lay();sc.addEventListener('scroll',aim,{passive:true});new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){seen=true;aim();o.disconnect()}},{threshold:.5}).observe(way);let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(lay,80)}).observe(sc.firstElementChild);document.fonts?.ready.then(lay)}
+/* yol: loqo sürüşdürdükcə yolu gedir */
+const way=$('way'),wl=[...way.querySelectorAll('li')],p0=way.querySelector('.p0'),p1=way.querySelector('.p1');let pts=[],len=0,at=0,goal=0,busy=false;
+const lay=()=>{const r=way.getBoundingClientRect();pts=wl.map(l=>{const d=l.querySelector('.dot').getBoundingClientRect();return[d.left-r.left+d.width/2,d.top-r.top+d.height/2]});
+  let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],m=(b+e)/2;d+=` C${a},${m} ${c},${m} ${c},${e}`}
+  p0.setAttribute('d',d);p1.setAttribute('d',d);len=p1.getTotalLength();p1.style.strokeDasharray=len;track(true)};
+const lenAt=y=>{let a=0,b=len;for(let i=0;i<16;i++){const m=(a+b)/2;p1.getPointAtLength(m).y<y?a=m:b=m}return a};
+const put=()=>{const p=p1.getPointAtLength(at);p1.style.strokeDashoffset=len-at;$('mk').style.transform=`translate(${p.x}px,${p.y}px)`;wl.forEach((l,i)=>l.classList.toggle('in',pts[i][1]<=p.y+30))};
+const move=()=>{at+=(goal-at)*.16;if(Math.abs(goal-at)<.5)at=goal;put();if(at!==goal)requestAnimationFrame(move);else busy=false};
+const track=now=>{const y=innerHeight*.52-way.getBoundingClientRect().top;goal=y<=pts[0][1]?0:y>=pts.at(-1)[1]?len:lenAt(y);if(now===true||calm){at=goal;put()}else if(!busy&&at!==goal){busy=true;requestAnimationFrame(move)}};
+way.classList.add('on');lay();addEventListener('scroll',track,{passive:true});let wT;new ResizeObserver(()=>{clearTimeout(wT);wT=setTimeout(lay,80)}).observe(way);document.fonts?.ready.then(lay);
 
 /* rəqəmlər, menyu işarəsi, geri sayım */
 const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);if(calm)return;const n=+e.target.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});document.querySelectorAll('[data-n]').forEach(x=>cnt.observe(x));
