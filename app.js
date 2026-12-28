@@ -230,8 +230,10 @@ $('fp').addEventListener('click',()=>turn(-1));$('fn').addEventListener('click',
 dlg.addEventListener('close',()=>{wait=performance.now()+1500;go()});}}
 
 /* proqramlar */
-const pl=[...$('pr').children],pi=[...$('stage').children];
-pl.forEach((l,i)=>l.querySelector('button').addEventListener('click',()=>{const on=l.classList.contains('on');pl.forEach((x,j)=>{const y=j===i&&!on;x.classList.toggle('on',y);x.querySelector('button').setAttribute('aria-expanded',y)});if(on||pi[i].classList.contains('on'))return;pi.forEach(m=>{m.classList.toggle('was',m.classList.contains('on'));m.classList.remove('on')});pi[i].offsetWidth;pi[i].classList.add('on')}));
+const pl=[...$('pr').children],wide=matchMedia('(min-width:900px)');
+pl.forEach(l=>{const b=l.querySelector('button');b.addEventListener('click',()=>{if(l.classList.contains('on'))return;const y=b.getBoundingClientRect().top;$('pr').classList.add('mv');pl.forEach(x=>{const on=x===l;x.classList.toggle('on',on);x.querySelector('button').setAttribute('aria-expanded',on)});
+  if(wide.matches)return;/* yuxarıdakı proqram bağlananda toxunulan yerində qalır, sonra tam görünənə qədər sürüşür */
+  scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'});const r=l.getBoundingClientRect(),d=Math.min(r.bottom-innerHeight+16,r.top-$('hd').offsetHeight-12);if(d>0||r.top<$('hd').offsetHeight)scrollBy({top:r.top<$('hd').offsetHeight?r.top-$('hd').offsetHeight-12:d,behavior:calm?'instant':'smooth'})})});
 
 /* oyun studiyaları: layihə seçiləndə şəkli göstərilir */
 document.querySelectorAll('.gs').forEach(s=>{const li=[...s.querySelectorAll('.gl li')],im=[...s.querySelector('.gp').children];
