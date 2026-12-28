@@ -85,7 +85,12 @@ Results:
 • GameJam+ 2026: 6th place out of 19 teams
 • FireLand Hackathon: 4th place, training voucher worth 500 AZN
 • Industry 4.0: Hackathon 2025: certificate
-• ICPC Azerbaijan 2025, qualification round: 94th place out of 173 teams`}}:{amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
+• ICPC Azerbaijan 2025, qualification round: 94th place out of 173 teams`},
+tahir:{t:'Tahir Qubadov',s:'Game designer, DevOra',p:'DfVBg1xiCjc',l:'DevOra at GameJam+',b:`Tahir is a game designer at the game studio DevOra.
+
+Results:
+• GameJam+ 2026: 6th place out of 19 teams
+• Gameponsjam Vol. 5: 10th place`}}:{amin:{t:'Amin Rəhimov',s:'Kompüter mühəndisliyi, ingilis bölməsi, 2-ci kurs',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`Oyunlar üçün 2D qrafika çəkir, 3D modelləşdirmə öyrənir. Python və veb proqramlaşdırma ilə də məşğul olur.
 
 Qrup yoldaşları ilə birlikdə qurduğu DevOra oyun studiyasının art direktorudur. Komanda hazırda SOCCER PACKS adlı futbol kart oyununu hazırlayır.
 
@@ -144,7 +149,12 @@ Nəticələri:
 • GameJam+ 2026: 19 komanda arasında 6-cı yer
 • FireLand Hackathon: 4-cü yer, 500 AZN dəyərində təlim kuponu
 • “Sənaye 4.0: Hakaton 2025”: sertifikat
-• ICPC Azerbaijan 2025, seçim mərhələsi: 173 komanda arasında 94-cü yer`}};
+• ICPC Azerbaijan 2025, seçim mərhələsi: 173 komanda arasında 94-cü yer`},
+tahir:{t:'Tahir Qubadov',s:'Game dizayner, DevOra',p:'DfVBg1xiCjc',l:'DevOra-nın GameJam+ nəticəsi',b:`DevOra oyun studiyasında game dizaynerdir.
+
+Nəticələri:
+• GameJam+ 2026: 19 komanda arasında 6-cı yer
+• Gameponsjam Vol. 5: 10-cu yer`}};
 const fillWho=(w,im)=>{cur=-1;list=[];$('dm').innerHTML=`<img src="${im.getAttribute('src').replace('-genis','')}" alt="${esc(w.t)}">`;$('dt').textContent=w.t;$('di').textContent=w.s;
   if(w.u)$('da').innerHTML=`<a class="b o" href="${w.u}" target="_blank" rel="noopener">${w.l}</a>`;else{$('da').innerHTML=`<button class="b o" type="button">${w.l}</button>`;$('da').firstChild.addEventListener('click',()=>{list=POSTS.map((_,i)=>i);fill(by(w.p));history.replaceState(null,'','#p-'+w.p)});}
   $('db').lang=document.documentElement.lang;$('db').textContent=w.b;dlg.querySelector('.tx').scrollTop=0;dlg.scrollTop=0;['dp','dn'].forEach(x=>{$(x).disabled=true;$(x).style.opacity=.35})};

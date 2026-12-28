@@ -10,10 +10,10 @@ TX=lambda s:re.sub(r'<[^>]+>','',s).strip()
 SRC={'az':(R/'index.html').read_text(encoding='utf8'),'en':(R/'en/index.html').read_text(encoding='utf8')}
 bk=lambda L,home,i:f'<a class="bk" href="{home}#{i}">{BK}{"Ana səhifə" if L=="az" else "Home page"}</a>'
 
-# --- tələbələr: 8 nəfərə qədər hamı böyük portret (say təkdirsə, birinci kart enli), çox olanda ilk 6 böyük, qalanı açılan siyahı ---
+# --- tələbələr: 10 nəfərə qədər hamı böyük portret (say təkdirsə, birinci kart enli), çox olanda ilk 6 böyük, qalanı açılan siyahı ---
 def students(L,home,t,d):
     h=SRC[L]; li=re.findall(r'<li class="so">(<button .*?</button>)</li>',sec(h,'telebeler'),re.S); cta=re.search(r'<div class="cta">.*?</div>',sec(h,'telebeler'),re.S)[0]
-    big='';small='';big_n=len(li) if len(li)<=8 else 6
+    big='';small='';big_n=len(li) if len(li)<=10 else 6
     for n,b in enumerate(li):
         at=re.search(r'data-(?:post|who)="[^"]+"',b)[0]; im=re.search(r'<img [^>]+>',b)[0]; nm=re.search(r'<b>(.*?)</b>',b)[1]; ds=re.search(r'</b><span>(.*?)</span>',b,re.S)[1]
         if n<big_n: im=im.replace('/img/s-amin.webp','/img/s-amin-genis.webp')  # iri kartda yazı üzün altında qalsın
