@@ -229,25 +229,37 @@ $('telebeler').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')turn(-1);if
 $('fp').addEventListener('click',()=>turn(-1));$('fn').addEventListener('click',()=>turn(1));$('fo').addEventListener('click',()=>all[mod(Math.round(to??pos),M)].querySelector('button').click());
 dlg.addEventListener('close',()=>{wait=performance.now()+1500;go()});}}
 
-/* proqramlar */
-const pl=[...$('pr').children],wide=matchMedia('(min-width:900px)');
-pl.forEach(l=>{const b=l.querySelector('button');b.addEventListener('click',()=>{if(l.classList.contains('on'))return;const y=b.getBoundingClientRect().top;$('pr').classList.add('mv');pl.forEach(x=>{const on=x===l;x.classList.toggle('on',on);x.querySelector('button').setAttribute('aria-expanded',on)});
-  if(wide.matches)return;/* yuxarıdakı proqram bağlananda toxunulan yerində qalır, sonra tam görünənə qədər sürüşür */
-  scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'});const r=l.getBoundingClientRect(),d=Math.min(r.bottom-innerHeight+16,r.top-$('hd').offsetHeight-12);if(d>0||r.top<$('hd').offsetHeight)scrollBy({top:r.top<$('hd').offsetHeight?r.top-$('hd').offsetHeight-12:d,behavior:calm?'instant':'smooth'})})});
+/* haqqımızda: sətir oxunduqca sözlər dolur */
+if(!calm){const p=$('say');p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');const w=[...p.children],f=()=>{const r=p.getBoundingClientRect(),k=(innerHeight*.86-r.top)/(r.height+innerHeight*.34);w.forEach((x,i)=>x.classList.toggle('f',i/w.length<k))};addEventListener('scroll',f,{passive:true});f()}
+
+/* proqramlar: səhnə yerində qalır, sürüşdürdükcə proqram dəyişir */
+{const s=$('proqramlar'),tb=[...s.querySelectorAll('.ptb button')],ar=[...s.querySelectorAll('.pa article')],im=[...s.querySelectorAll('.pi img')],n=ar.length;let cur=0;
+const run=()=>s.offsetHeight-s.querySelector('.pk').offsetHeight;
+const f=()=>{const m=run();if(m<50)return;const q=Math.min(1,Math.max(0,(73-s.getBoundingClientRect().top)/m))*n,i=Math.min(n-1,Math.floor(q));tb.forEach((b,j)=>b.style.setProperty('--p',Math.min(1,Math.max(0,q-j))));
+  if(i===cur)return;cur=i;s.dataset.i=i;[ar,im].forEach(l=>l.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('past',j<i)}));tb.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+tb.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:s.getBoundingClientRect().top+scrollY-73+run()*(i+.35)/n,behavior:calm?'instant':'smooth'})));
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+/* şəkillər səhnəyə çatmamış yüklənsin */new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){im.forEach(x=>x.loading='eager');o.disconnect()}},{rootMargin:'900px'}).observe(s)}
+
+/* addımlar və pyedestal ekrana çatanda bir dəfə canlanır */
+{const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);e.target.id==='st'?e.target.classList.add('go'):e.target.classList.remove('wait')}),{threshold:.45});if(!calm)$('pdm').classList.add('wait');o.observe($('pdm'));o.observe($('st'))}
+
+/* yana sürüşən zolaqların oxları */
+document.querySelectorAll('[data-rail]').forEach(r=>{const l=r.querySelector('.rl2'),b=[...r.querySelectorAll('.ra')],f=()=>{const m=l.scrollWidth-l.clientWidth;b[0].disabled=l.scrollLeft<8;b[1].disabled=l.scrollLeft>m-8};
+b.forEach(x=>x.addEventListener('click',()=>{const c=l.querySelector('li');l.scrollBy({left:x.dataset.d*(c.offsetWidth+22)*(innerWidth>1100?2:1),behavior:calm?'instant':'smooth'})}));l.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe(l);f()});
+
 
 /* oyun studiyaları: layihə seçiləndə şəkli göstərilir */
 document.querySelectorAll('.gs').forEach(s=>{const b=[...s.querySelectorAll('.gt button')],f=[...s.querySelectorAll('figure')];b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach((y,j)=>y.setAttribute('aria-pressed',i===j));f.forEach((y,j)=>y.classList.toggle('on',i===j))}))});
 
-/* yol: loqo sürüşdürdükcə yolu gedir */
-const way=$('way'),wl=[...way.querySelectorAll('li')],p0=way.querySelector('.p0'),p1=way.querySelector('.p1');let pts=[],len=0,at=0,goal=0,busy=false;
-const lay=()=>{const r=way.getBoundingClientRect();pts=wl.map(l=>{const d=l.querySelector('.dot').getBoundingClientRect();return[d.left-r.left+d.width/2,d.top-r.top+d.height/2]});
-  let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],m=(b+e)/2;d+=` C${a},${m} ${c},${m} ${c},${e}`}
-  p0.setAttribute('d',d);p1.setAttribute('d',d);len=p1.getTotalLength();p1.style.strokeDasharray=len;track(true)};
-const lenAt=y=>{let a=0,b=len;for(let i=0;i<16;i++){const m=(a+b)/2;p1.getPointAtLength(m).y<y?a=m:b=m}return a};
-const put=()=>{const p=p1.getPointAtLength(at);p1.style.strokeDashoffset=len-at;$('mk').style.transform=`translate(${p.x}px,${p.y}px)`;wl.forEach((l,i)=>l.classList.toggle('in',pts[i][1]<=p.y+30))};
-const move=()=>{at+=(goal-at)*.16;if(Math.abs(goal-at)<.5)at=goal;put();if(at!==goal)requestAnimationFrame(move);else busy=false};
-const track=now=>{const y=innerHeight*.52-way.getBoundingClientRect().top;goal=y<=pts[0][1]?0:y>=pts.at(-1)[1]?len:lenAt(y);if(now===true||calm){at=goal;put()}else if(!busy&&at!==goal){busy=true;requestAnimationFrame(move)}};
-way.classList.add('on');lay();addEventListener('scroll',track,{passive:true});let wT;new ResizeObserver(()=>{clearTimeout(wT);wT=setTimeout(lay,80)}).observe(way);document.fonts?.ready.then(lay);
+/* yol: xətt yana gedir, loqo sürüşdürdükcə üzərində irəliləyir */
+{const way=$('way'),sc=way.querySelector('.yl'),li=[...sc.querySelectorAll('li')],sv=$('ws'),[p0,p1]=sv.children;let pts=[],len=0,at=0,goal=0,busy=false,seen=calm;way.classList.add('on');
+const lay=()=>{const r=sc.getBoundingClientRect();pts=li.map(l=>{const d=l.querySelector('.dt2').getBoundingClientRect();return[d.left-r.left+sc.scrollLeft+d.width/2,d.top-r.top+d.height/2]});sv.setAttribute('width',sc.scrollWidth);
+  let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],m=(a+c)/2;d+=` C${m},${b} ${m},${e} ${c},${e}`}p0.setAttribute('d',d);p1.setAttribute('d',d);len=p1.getTotalLength();p1.style.strokeDasharray=len;aim(true)};
+const put=()=>{const p=p1.getPointAtLength(at);p1.style.strokeDashoffset=len-at;$('mk').style.transform=`translate(${p.x}px,${p.y}px)`;li.forEach((l,i)=>l.classList.toggle('in',pts[i][0]<=p.x+20))};
+const go=()=>{at+=(goal-at)*.13;if(Math.abs(goal-at)<.6)at=goal;put();if(at!==goal)requestAnimationFrame(go);else busy=false};
+const aim=now=>{const m=sc.scrollWidth-sc.clientWidth,k=m>4?sc.scrollLeft/m:1,a=sc.clientWidth*.42/sc.scrollWidth;goal=seen?len*(a+(1-a)*k):0;if(now===true||calm){at=goal;put()}else if(!busy&&at!==goal){busy=true;requestAnimationFrame(go)}};
+lay();sc.addEventListener('scroll',aim,{passive:true});new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){seen=true;aim();o.disconnect()}},{threshold:.5}).observe(way);let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(lay,80)}).observe(sc.firstElementChild);document.fonts?.ready.then(lay)}
 
 /* rəqəmlər, menyu işarəsi, geri sayım */
 const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);if(calm)return;const n=+e.target.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});document.querySelectorAll('[data-n]').forEach(x=>cnt.observe(x));
