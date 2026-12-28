@@ -52,16 +52,19 @@ def results(L,home,t,d):
         out+=f'<li><button class="rr" type="button" aria-expanded="false">{num}<span class="ti"><b>{b["ct"]}</b><span>{b["nm"]}</span></span><span class="nt2">{note}</span><span class="mo">{mon}</span>{PL}</button><div class="fold"><div><div class="fg{"" if img else " fx1"}">{img}<div>{info(L,x,a["p"])}</div></div></div></div></li>'
     return top+f'<div class="w rb">{out}</ul></div>'
 
-# --- startaplar: açılan sətirlər ---
+# --- startaplar: dördü də eyni quruluşda, açıq ---
 TAG={'c-lu':('Tədbir keçirən icmalar üçün platforma','Platform for communities that run events'),'c-ss':('Dənizdə neft sızmasının aşkarlanması','Oil spill detection at sea'),'c-op':('Könüllülük və mübadilə proqramları','Volunteering and exchange programs'),'c-cy':('Kibertəhlükəsizlik üzrə praktiki təlim','Hands-on cybersecurity training')}
 def startups(L,home,t,d):
-    out=''
-    for i,(c,b) in enumerate(re.findall(r'<article class="sp (c-\w+)">(.*?)</article>',sec(SRC[L],'startaplar'),re.S)):
+    nav='';out=''
+    for c,b in re.findall(r'<article class="sp (c-\w+)">(.*?)</article>',sec(SRC[L],'startaplar'),re.S):
         tx=re.search(r'<div class="tx">(.*)</div><div class="shot"',b,re.S)[1]; shot=b[b.index('<div class="shot"'):]
-        lg=re.search(r'<img class="lgo[^>]*>',tx)[0]; nm=TX(re.search(r'<h3.*?</h3>',tx)[0]); rest=tx.replace(lg,'').replace(re.search(r'<h3.*?</h3>',tx)[0],'')
-        lg=re.sub(r'class="[^"]*"','',lg); tag=TAG[c][L=='en']; on=i==0
-        out+=f'<li class="{c}{" on" if on else ""}" id="{nm.lower()}"><button class="rr" type="button" aria-expanded="{str(on).lower()}"><span class="tl {c}">{lg}</span><b>{nm}</b><span class="tg2">{tag}</span>{PL}</button><div class="fold"><div><span class="gn" aria-hidden="true">{nm}</span><div class="sg2"><div class="tx">{rest}</div>{shot}</div></div></div></li>'
-    return f'<div class="w sub">{bk(L,home,"startaplar")}<h1>{t}</h1><p class="ld">{d}</p><ul class="acc sts">{out}</ul></div>'
+        h3=re.search(r'<h3.*?</h3>',tx)[0]; lg=re.search(r'<img class="lgo[^>]*>',tx)[0]; nm=TX(h3); rest=tx.replace(lg,'').replace(h3,'')
+        tg=TAG[c][L=='en']; rest=rest.replace(f'<p>{tg}. ','<p>').replace(f'<p>A {tg[0].lower()+tg[1:]}. ','<p>')  # başlıqla eyni cümlə təkrarlanmasın
+        lg=re.sub(r'class="[^"]*" ','',lg); word=nm if c=='c-ss' else ''; site=re.search(r'<a class="b" href="https://([^"]+)"',rest)[1]
+        if not word: lg=lg.replace('alt=""',f'alt="{nm}"')
+        nav+=f'<a class="{c}" href="#{nm.lower()}">{lg}{word}</a>'
+        out+=f'<section class="su {c}" id="{nm.lower()}"><div class="tx"><div class="hl">{lg}{word}</div><h2>{TAG[c][L=="en"]}</h2>{rest}</div><div class="br"><i>{site}</i>{shot}</div></section>'
+    return f'<div class="w sub">{bk(L,home,"startaplar")}<h1>{t}</h1><p class="ld">{d}</p><div class="sx">{nav}</div>{out}</div>'
 
 P=[('startaplar','startups',startups,{'az':('Startaplarımız','Mərkəzin ətrafında böyüyən komandalar, qurduqları məhsullar və əlaqə məlumatları.'),'en':('Our startups','Teams growing around the center, their products and contact details.')}),
    ('telebeler','students',students,{'az':('Uğurlu tələbələrimiz','Layihə və müsabiqələrdə uğur qazanmış tələbələrimiz.'),'en':('Our successful students','Students who have succeeded in projects and competitions.')}),

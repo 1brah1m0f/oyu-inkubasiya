@@ -236,8 +236,7 @@ pl.forEach(l=>{const b=l.querySelector('button');b.addEventListener('click',()=>
   scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'});const r=l.getBoundingClientRect(),d=Math.min(r.bottom-innerHeight+16,r.top-$('hd').offsetHeight-12);if(d>0||r.top<$('hd').offsetHeight)scrollBy({top:r.top<$('hd').offsetHeight?r.top-$('hd').offsetHeight-12:d,behavior:calm?'instant':'smooth'})})});
 
 /* oyun studiyaları: layihə seçiləndə şəkli göstərilir */
-document.querySelectorAll('.gs').forEach(s=>{const li=[...s.querySelectorAll('.gl li')],im=[...s.querySelector('.gp').children];
-  li.forEach((l,i)=>l.firstChild.addEventListener('click',()=>{li.forEach((x,j)=>{x.classList.toggle('on',i===j);x.firstChild.setAttribute('aria-pressed',i===j)});im.forEach((x,j)=>x.classList.toggle('on',i===j))}))});
+document.querySelectorAll('.gs').forEach(s=>{const b=[...s.querySelectorAll('.gt button')],f=[...s.querySelectorAll('figure')];b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach((y,j)=>y.setAttribute('aria-pressed',i===j));f.forEach((y,j)=>y.classList.toggle('on',i===j))}))});
 
 /* yol: loqo sürüşdürdükcə yolu gedir */
 const way=$('way'),wl=[...way.querySelectorAll('li')],p0=way.querySelector('.p0'),p1=way.querySelector('.p1');let pts=[],len=0,at=0,goal=0,busy=false;
